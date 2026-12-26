@@ -1,10 +1,10 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/laravel",
+    "name": "nbtech/website",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
-    "keywords": ["laravel", "framework"],
-    "license": "MIT",
+    "description": "Website institucional e painel admin da NBTech.",
+    "keywords": ["nbtech", "website", "laravel"],
+    "license": "proprietary",
     "require": {
         "php": "^8.4",
         "barryvdh/laravel-dompdf": "^3.1",

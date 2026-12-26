@@ -18,7 +18,7 @@
                 <tr><th class="px-4 py-3">Título</th><th class="px-4 py-3 text-center">Ordem</th><th class="px-4 py-3 text-center">Ações</th></tr>
             </thead>
             <tbody>
-                @foreach ($services as $service)
+                @forelse ($services as $service)
                     <tr class="border-b border-slate-100 dark:border-slate-900">
                         <td class="px-4 py-3">{{ $service->title }}</td>
                         <td class="px-4 py-3 text-center">{{ $service->order }}</td>
@@ -37,7 +37,11 @@
                             </div>
                         </td>
                     </tr>
-                @endforeach
+                @empty
+                    <tr>
+                        <td colspan="3" class="px-4 py-6 text-center text-slate-500 dark:text-slate-400">Sem serviços.</td>
+                    </tr>
+                @endforelse
             </tbody>
         </table>
     </div>

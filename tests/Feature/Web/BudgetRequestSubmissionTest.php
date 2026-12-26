@@ -17,7 +17,7 @@ class BudgetRequestSubmissionTest extends TestCase
         $response = $this->get('/orcamento');
 
         $response->assertOk();
-        $response->assertSee('Pedir orcamento');
+        $response->assertSee('Pedir orçamento');
     }
 
     public function test_budget_form_creates_a_budget_request(): void
@@ -50,7 +50,7 @@ class BudgetRequestSubmissionTest extends TestCase
             'timeline' => '30-60-dias',
         ]);
 
-        Mail::assertSent(NewBudgetRequestMail::class, function (NewBudgetRequestMail $mail): bool {
+        Mail::assertQueued(NewBudgetRequestMail::class, function (NewBudgetRequestMail $mail): bool {
             return $mail->hasTo('orcamento@nbtech.pt')
                 && $mail->message->email === 'miguel@empresa.pt';
         });

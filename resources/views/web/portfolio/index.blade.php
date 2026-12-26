@@ -24,15 +24,15 @@
         <div class="mb-10 grid gap-4 lg:grid-cols-3" data-reveal>
             <article class="rounded-2xl border border-[#b8c1cf] bg-white/85 p-5 dark:border-[#373f4e] dark:bg-[#101722]">
                 <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-600">Websites</p>
-                <p class="mt-3 text-sm text-[#4e576a] dark:text-[#dce3ee]">Paginas e estruturas desenhadas para apresentar melhor a proposta de valor e converter interesse em contacto.</p>
+                <p class="mt-3 text-sm text-[#4e576a] dark:text-[#dce3ee]">Páginas e estruturas desenhadas para apresentar melhor a proposta de valor e converter interesse em contacto.</p>
             </article>
             <article class="rounded-2xl border border-[#b8c1cf] bg-white/85 p-5 dark:border-[#373f4e] dark:bg-[#101722]">
                 <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-600">Plataformas</p>
-                <p class="mt-3 text-sm text-[#4e576a] dark:text-[#dce3ee]">Solucoes a medida para centralizar operacoes, melhorar fluxos e criar uma base tecnica mais forte.</p>
+                <p class="mt-3 text-sm text-[#4e576a] dark:text-[#dce3ee]">Soluções a medida para centralizar operações, melhorar fluxos e criar uma base técnica mais forte.</p>
             </article>
             <article class="rounded-2xl border border-[#b8c1cf] bg-white/85 p-5 dark:border-[#373f4e] dark:bg-[#101722]">
-                <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-600">Execucao</p>
-                <p class="mt-3 text-sm text-[#4e576a] dark:text-[#dce3ee]">Projetos pensados com criterio tecnico, identidade visual e prioridade no que gera resultado real.</p>
+                <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-600">Execução</p>
+                <p class="mt-3 text-sm text-[#4e576a] dark:text-[#dce3ee]">Projetos pensados com critério técnico, identidade visual e prioridade no que gera resultado real.</p>
             </article>
         </div>
 
@@ -40,12 +40,8 @@
             @foreach ($projects as $project)
                 @php
                     $coverUrl = $project->previewCoverUrl();
-                    $coverHost = $coverUrl ? parse_url($coverUrl, PHP_URL_HOST) : null;
-                    $coverPath = $coverUrl ? parse_url($coverUrl, PHP_URL_PATH) : null;
-                    $resolvedCover = in_array($coverHost, ['localhost', '127.0.0.1'], true) && $coverPath
-                        ? $coverPath
-                        : $coverUrl;
-                    $imageSrc = $resolvedCover ?: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80';
+                    $imageSrc = \App\Support\MediaUrl::normalize($coverUrl)
+                        ?: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80';
                     $mediaVersion = $project->getFirstMedia('cover')?->updated_at?->timestamp
                         ?? $project->updated_at?->timestamp
                         ?? now()->timestamp;
@@ -75,7 +71,7 @@
                 <div class="space-y-4">
                     <p class="text-sm leading-7 text-[#4e576a] dark:text-[#dce3ee]">Partilha o objetivo, o estado atual e a urgência. A NBTech ajuda-te a perceber a prioridade certa e o caminho mais forte para avançar.</p>
                     <div class="flex flex-wrap items-center gap-4">
-                        <a href="{{ route('budget.index') }}" class="btn-primary mt-1">Pedir orcamento</a>
+                        <a href="{{ route('budget.index') }}" class="btn-primary mt-1">Pedir orçamento</a>
                         <a href="{{ route('contact.index') }}" class="btn-secondary mt-1">Falar connosco</a>
                     </div>
                 </div>

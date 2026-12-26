@@ -198,4 +198,50 @@ class QuoteServiceTest extends TestCase
             $this->assertNull($quote->invoice_receipt_number);
         }
     }
+
+    public function test_deleting_draft_quote_does_not_reuse_number(): void
+    {
+        $service = app(QuoteService::class);
+
+        $payload = [
+            'title' => 'Projeto A',
+            'status' => QuoteStatuses::DRAFT,
+            'document_type' => 'proforma',
+            'issue_date' => '2026-03-25',
+            'due_date' => '2026-04-10',
+            'client_name' => 'Cliente A',
+            'tax_rate' => 23,
+            'items' => [
+                ['description' => 'Linha A', 'quantity' => 1, 'unit_price' => 100],
+            ],
+        ];
+
+        $first = $service->create($payload);
+        $service->delete($first);
+        $second = $service->create($payload);
+
+        $this->assertSame('ORC-202603-0001', $first->number);
+        $this->assertSame('ORC-202603-0002', $second->number);
+    }
+
+    public function test_delete_rejects_non_draft_quote(): void
+    {
+        $quote = Quote::query()->create([
+            'number' => 'ORC-202603-0001',
+            'title' => 'App mobile',
+            'status' => QuoteStatuses::EMITTED,
+            'document_type' => 'proforma',
+            'issue_date' => '2026-03-25',
+            'due_date' => '2026-04-10',
+            'client_name' => 'Empresa Y',
+            'tax_rate' => 23,
+            'subtotal' => 100,
+            'tax_total' => 23,
+            'total' => 123,
+        ]);
+
+        $this->expectException(ValidationException::class);
+
+        app(QuoteService::class)->delete($quote);
+    }
 }

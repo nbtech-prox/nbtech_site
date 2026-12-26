@@ -1,29 +1,16 @@
 @extends('layouts.app')
 
-@section('title', ($project->meta_title ?: $project->title).' | NBTech')
+@section('title', $project->meta_title ?: ($project->title.' | NBTech'))
 @section('meta_description', $project->meta_description ?: str($project->description)->limit(150))
+@section('og_image', $ogImage ?: url('/branding/logo/logo-clean.png'))
+@section('schema_json_ld', json_encode($project->schemaData(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT))
 
 @section('content')
     @php
-        $normalizeMediaUrl = static function (?string $url): ?string {
-            if (! $url) {
-                return null;
-            }
-
-            $host = parse_url($url, PHP_URL_HOST);
-            $path = parse_url($url, PHP_URL_PATH);
-
-            if (in_array($host, ['localhost', '127.0.0.1'], true) && $path) {
-                return $path;
-            }
-
-            return $url;
-        };
-
-        $coverSrc = $normalizeMediaUrl($cover);
+        $coverSrc = \App\Support\MediaUrl::normalize($cover);
         $normalizedGalleryItems = $galleryItems
             ->map(fn (array $item) => [
-                'src' => $normalizeMediaUrl($item['src'] ?? null),
+                'src' => \App\Support\MediaUrl::normalize($item['src'] ?? null),
                 'alt' => $item['alt'] ?? ('Imagem do projeto '.$project->title),
             ])
             ->filter(fn (array $item) => filled($item['src']))
@@ -55,7 +42,7 @@
             </article>
             <article class="rounded-2xl border border-[#b8c1cf] bg-white/85 p-5 dark:border-[#373f4e] dark:bg-[#101722]">
                 <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-600">Abordagem</p>
-                <p class="mt-3 text-sm font-medium text-zinc-900 dark:text-[#f3ede4]">Clareza, performance e base escalavel</p>
+                <p class="mt-3 text-sm font-medium text-zinc-900 dark:text-[#f3ede4]">Clareza, performance e base escalável</p>
             </article>
             <article class="rounded-2xl border border-[#b8c1cf] bg-white/85 p-5 dark:border-[#373f4e] dark:bg-[#101722]">
                 <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-600">Stack</p>
@@ -63,7 +50,7 @@
             </article>
             <article class="rounded-2xl border border-[#b8c1cf] bg-white/85 p-5 dark:border-[#373f4e] dark:bg-[#101722]">
                 <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-600">Objetivo</p>
-                <p class="mt-3 text-sm font-medium text-zinc-900 dark:text-[#f3ede4]">Entregar uma experiencia digital mais forte e mais util</p>
+                <p class="mt-3 text-sm font-medium text-zinc-900 dark:text-[#f3ede4]">Entregar uma experiência digital mais forte e mais útil</p>
             </article>
         </div>
 
@@ -134,18 +121,18 @@
 
         <div class="mt-8 grid gap-5 lg:grid-cols-2" data-reveal>
             <article class="rounded-[1.8rem] border border-[#cad4e3] bg-white/90 p-6 dark:border-[#2f3b4d] dark:bg-[#111823] md:p-8">
-                <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-600">Leitura rapida</p>
+                <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-600">Leitura rápida</p>
                 <h2 class="mt-3 font-display text-2xl leading-[1.02] sm:text-3xl xl:text-[2.15rem]">O que este projeto demonstra</h2>
                 <ul class="mt-5 space-y-3 text-sm text-[#4e576a] dark:text-[#e0e4eb]">
                     <li class="rounded-xl border border-[#c8d0dd] bg-white px-4 py-3 dark:border-[#334053] dark:bg-[#171e2a]">Capacidade de transformar necessidade em estrutura digital concreta</li>
-                    <li class="rounded-xl border border-[#c8d0dd] bg-white px-4 py-3 dark:border-[#334053] dark:bg-[#171e2a]">Atencao a identidade, experiencia e consistencia tecnica</li>
-                    <li class="rounded-xl border border-[#c8d0dd] bg-white px-4 py-3 dark:border-[#334053] dark:bg-[#171e2a]">Execucao pensada para evoluir e nao apenas para "entregar e sair"</li>
+                    <li class="rounded-xl border border-[#c8d0dd] bg-white px-4 py-3 dark:border-[#334053] dark:bg-[#171e2a]">Atenção à identidade, experiência e consistência técnica</li>
+                    <li class="rounded-xl border border-[#c8d0dd] bg-white px-4 py-3 dark:border-[#334053] dark:bg-[#171e2a]">Execução pensada para evoluir e não apenas para "entregar e sair"</li>
                 </ul>
             </article>
             <article class="rounded-[1.8rem] border border-[#cad4e3] bg-white/90 p-6 dark:border-[#2f3b4d] dark:bg-[#111823] md:p-8">
-                <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-600">Aplicacao pratica</p>
+                <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-600">Aplicação prática</p>
                 <h2 class="mt-3 font-display text-2xl leading-[1.02] sm:text-3xl xl:text-[2.15rem]">Se tens um desafio parecido</h2>
-                <p class="mt-4 text-sm text-[#4e576a] dark:text-[#e0e4eb]">Podemos ajudar-te a estruturar o projeto, identificar a prioridade certa e definir uma execucao com mais impacto desde o inicio.</p>
+                <p class="mt-4 text-sm text-[#4e576a] dark:text-[#e0e4eb]">Podemos ajudar-te a estruturar o projeto, identificar a prioridade certa e definir uma execução com mais impacto desde o início.</p>
                 <a href="{{ route('budget.index') }}" class="btn-primary mt-5">Falar sobre o meu projeto</a>
             </article>
         </div>
@@ -159,7 +146,7 @@
                 <div class="space-y-4">
                     <p class="text-sm leading-7 text-[#4e576a] dark:text-[#dce3ee]">Podemos ajudar-te a clarificar objetivo, prioridade e abordagem antes da execução, para avançares com menos ruído e mais impacto.</p>
                     <div class="flex flex-wrap items-center gap-4">
-                        <a href="{{ route('budget.index') }}" class="btn-primary">Pedir orcamento</a>
+                        <a href="{{ route('budget.index') }}" class="btn-primary">Pedir orçamento</a>
                         <a href="{{ route('contact.index') }}" class="btn-secondary">Falar connosco</a>
                     </div>
                 </div>

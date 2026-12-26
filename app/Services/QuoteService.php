@@ -11,6 +11,8 @@ use Illuminate\Validation\ValidationException;
 
 class QuoteService
 {
+    public function __construct(private readonly DocumentNumberService $numbers) {}
+
     /**
      * @param  array<string, mixed>  $validated
      */
@@ -20,9 +22,9 @@ class QuoteService
 
         return DB::transaction(function () use ($payload): Quote {
             $quote = Quote::query()->create([
-                'number' => $this->generateNumber(),
+                'number' => $this->generateNumber($payload['issue_date']),
                 'title' => $payload['title'],
-                'status' => $payload['status'],
+                'status' => QuoteStatuses::DRAFT,
                 'document_type' => $payload['document_type'],
                 'issue_date' => $payload['issue_date'],
                 'due_date' => $payload['due_date'],
@@ -57,12 +59,23 @@ class QuoteService
      */
     public function update(Quote $quote, array $validated): Quote
     {
+        if ($quote->status === QuoteStatuses::PAID) {
+            throw ValidationException::withMessages([
+                'status' => 'Um orçamento pago não pode ser editado.',
+            ]);
+        }
+
         $payload = $this->sanitizePayload($validated);
+
+        if ($quote->status !== QuoteStatuses::DRAFT && $payload['document_type'] !== $quote->document_type) {
+            throw ValidationException::withMessages([
+                'document_type' => 'O tipo de documento não pode ser alterado após a emissão.',
+            ]);
+        }
 
         return DB::transaction(function () use ($quote, $payload): Quote {
             $quote->update([
                 'title' => $payload['title'],
-                'status' => $payload['status'],
                 'document_type' => $payload['document_type'],
                 'issue_date' => $payload['issue_date'],
                 'due_date' => $payload['due_date'],
@@ -107,13 +120,13 @@ class QuoteService
 
             if ($quote->document_type === QuoteDocumentTypes::PROFORMA && ! $quote->proforma_number) {
                 $quote->update([
-                    'proforma_number' => $this->generateDocumentNumber('proforma_number', 'PRF'),
+                    'proforma_number' => $this->generateDocumentNumber('PRF', $quote->issue_date?->toDateString()),
                 ]);
             }
 
             if ($quote->document_type === QuoteDocumentTypes::INVOICE_RECEIPT && ! $quote->invoice_receipt_number) {
                 $quote->update([
-                    'invoice_receipt_number' => $this->generateDocumentNumber('invoice_receipt_number', 'FR'),
+                    'invoice_receipt_number' => $this->generateDocumentNumber('FR', $quote->issue_date?->toDateString()),
                 ]);
             }
 
@@ -134,12 +147,36 @@ class QuoteService
 
             if (! $quote->invoice_receipt_number) {
                 $quote->update([
-                    'invoice_receipt_number' => $this->generateDocumentNumber('invoice_receipt_number', 'FR'),
+                    'invoice_receipt_number' => $this->generateDocumentNumber('FR', $quote->issue_date?->toDateString()),
                 ]);
             }
 
             return $quote->refresh();
         });
+    }
+
+    public function cancel(Quote $quote): Quote
+    {
+        if (! $quote->canCancel()) {
+            throw ValidationException::withMessages([
+                'status' => 'Este orçamento não pode ser cancelado no estado atual.',
+            ]);
+        }
+
+        $quote->update(['status' => QuoteStatuses::CANCELLED]);
+
+        return $quote->refresh();
+    }
+
+    public function delete(Quote $quote): void
+    {
+        if ($quote->status !== QuoteStatuses::DRAFT) {
+            throw ValidationException::withMessages([
+                'quote' => 'Apenas orçamentos em rascunho podem ser eliminados.',
+            ]);
+        }
+
+        $quote->delete();
     }
 
     public function resolveDocumentNumber(Quote $quote, string $type): string
@@ -173,26 +210,27 @@ class QuoteService
 
         $items = collect($validated['items'] ?? [])
             ->map(function (array $item): array {
-                $quantity = round((float) $item['quantity'], 2);
-                $unitPrice = round((float) $item['unit_price'], 2);
+                $quantityHundredths = (int) round(((float) $item['quantity']) * 100);
+                $unitPriceCents = (int) round(((float) $item['unit_price']) * 100);
+                $lineTotalCents = (int) round(($quantityHundredths * $unitPriceCents) / 100);
 
                 return [
                     'description' => trim((string) $item['description']),
-                    'quantity' => $quantity,
-                    'unit_price' => $unitPrice,
-                    'line_total' => round($quantity * $unitPrice, 2),
+                    'quantity' => $quantityHundredths / 100,
+                    'unit_price' => $unitPriceCents / 100,
+                    'line_total' => $lineTotalCents / 100,
+                    'line_total_cents' => $lineTotalCents,
                 ];
             })
             ->filter(fn (array $item): bool => $item['description'] !== '')
             ->values();
 
-        $subtotal = round((float) $items->sum('line_total'), 2);
-        $taxTotal = round($subtotal * ($taxRate / 100), 2);
-        $total = round($subtotal + $taxTotal, 2);
+        $subtotalCents = (int) $items->sum('line_total_cents');
+        $taxTotalCents = (int) round($subtotalCents * ($taxRate / 100));
+        $totalCents = $subtotalCents + $taxTotalCents;
 
         return [
             'title' => trim((string) $validated['title']),
-            'status' => $validated['status'],
             'document_type' => $validated['document_type'],
             'issue_date' => $validated['issue_date'],
             'due_date' => ($validated['document_type'] ?? null) === QuoteDocumentTypes::PROFORMA
@@ -205,44 +243,37 @@ class QuoteService
             'client_address' => $validated['client_address'] ?? null,
             'tax_rate' => $taxRate,
             'notes' => $validated['notes'] ?? null,
-            'items' => $items->all(),
-            'subtotal' => $subtotal,
-            'tax_total' => $taxTotal,
-            'total' => $total,
+            'items' => $items->map(function (array $item): array {
+                unset($item['line_total_cents']);
+
+                return $item;
+            })->all(),
+            'subtotal' => $subtotalCents / 100,
+            'tax_total' => $taxTotalCents / 100,
+            'total' => $totalCents / 100,
         ];
     }
 
-    private function generateNumber(): string
+    private function generateNumber(?string $issueDate): string
     {
-        $datePart = Carbon::now()->format('Ym');
-        $prefix = "ORC-{$datePart}";
-
-        $last = Quote::query()
-            ->where('number', 'like', "{$prefix}-%")
-            ->orderByDesc('id')
-            ->lockForUpdate()
-            ->value('number');
-
-        $lastSequence = (int) str((string) $last)->afterLast('-')->toString();
-        $nextSequence = str_pad((string) ($lastSequence + 1), 4, '0', STR_PAD_LEFT);
-
-        return "{$prefix}-{$nextSequence}";
+        return $this->numbers->nextFormatted('ORC', $this->period($issueDate));
     }
 
-    private function generateDocumentNumber(string $column, string $prefix): string
+    private function generateDocumentNumber(string $prefix, ?string $issueDate): string
     {
-        $datePart = Carbon::now()->format('Ym');
-        $formattedPrefix = "{$prefix}-{$datePart}";
+        return $this->numbers->nextFormatted($prefix, $this->period($issueDate));
+    }
 
-        $last = Quote::query()
-            ->where($column, 'like', "{$formattedPrefix}-%")
-            ->orderByDesc('id')
-            ->lockForUpdate()
-            ->value($column);
+    private function period(?string $date): string
+    {
+        if ($date) {
+            try {
+                return Carbon::parse($date)->format('Ym');
+            } catch (\Throwable) {
+                // fall back to current month
+            }
+        }
 
-        $lastSequence = (int) str((string) $last)->afterLast('-')->toString();
-        $nextSequence = str_pad((string) ($lastSequence + 1), 4, '0', STR_PAD_LEFT);
-
-        return "{$formattedPrefix}-{$nextSequence}";
+        return Carbon::now()->format('Ym');
     }
 }

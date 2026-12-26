@@ -12,6 +12,14 @@ O Dockerfile é multi-stage:
 2. **node** — frontend build (npm ci + npm run build)
 3. **runtime** — PHP-FPM + Nginx + Supervisor
 
+Notas do runtime:
+- O entrypoint (`docker/entrypoint.sh`) corre em cada arranque: `php artisan storage:link --force`,
+  `php artisan optimize` (cache de config/rotas/views/eventos já com as env reais) e
+  `php artisan migrate --force` quando `RUN_MIGRATIONS=true` (default).
+- O `config:cache` **não** é feito em build-time, para não congelar valores por defeito.
+- PHP config em `docker/php.ini` (uploads 10M/40M, opcache) e Nginx em `deploy/nginx/default.conf`
+  (headers em `deploy/nginx/security-headers.conf`).
+
 ## Variáveis obrigatórias no Dokploy
 
 | Variável | Exemplo | Descrição |
@@ -34,24 +42,27 @@ O Dockerfile é multi-stage:
 | `MAIL_PORT` | `465` | SMTP port |
 | `MAIL_USERNAME` | `geral@nbtech.pt` | SMTP user |
 | `MAIL_PASSWORD` | — | SMTP password |
-| `MAIL_ENCRYPTION` | `tls` | SMTP encryption |
+| `MAIL_SCHEME` | `smtps` | SMTP scheme (porta 465) ou `smtp` (porta 587); Laravel 12 não usa `MAIL_ENCRYPTION` |
 | `MAIL_FROM_ADDRESS` | `geral@nbtech.pt` | From address |
 | `MAIL_FROM_NAME` | `NBTech` | From name |
 | `CONTACT_RECIPIENT_EMAIL` | `info@nbtech.pt` | Notificações contacto |
 | `BUDGET_RECIPIENT_EMAIL` | `orcamento@nbtech.pt` | Notificações orçamento |
 | `ADMIN_EMAIL` | `admin@nbtech.pt` | Email admin |
-| `ADMIN_PASSWORD` | — | Password admin |
+| `ADMIN_PASSWORD` | — | Password admin (obrigatória para `db:seed`; não existe fallback) |
+| `SESSION_SECURE_COOKIE` | `true` | Cookies apenas em HTTPS |
+| `TRUSTED_PROXIES` | `*` (ou IPs do proxy) | Proxies confiáveis (Dokploy/Traefik/Cloudflare) |
+| `TESTIMONIAL_RECIPIENT_EMAIL` | `info@nbtech.pt` | Notificações de testemunhos pendentes |
 | `INVOICE_COMPANY_*` | — | Dados faturação |
+
+> Para o mini PC N100 + Cloudflare Tunnel, ver também `docs/DEPLOY-MINI-PC-CLOUDFLARE.md`.
 
 ## Hardening checklist (pós-deploy)
 
 ### 1. Cache em produção
 ```bash
 # Correr dentro do container ou no build
-php artisan config:cache
-php artisan route:cache
-php artisan view:cache
-# Já corre automaticamente no Dockerfile
+php artisan optimize
+# O Dockerfile já corre `php artisan optimize` no entrypoint, com as env reais
 ```
 
 ### 2. Redis para sessões, cache e filas
@@ -83,8 +94,8 @@ Opções:
 ### 5. CI/CD (GitHub Actions)
 O workflow `.github/workflows/ci.yml` corre em push/PR para `main`:
 1. **lint** — Pint (PHP CS)
-2. **test** — PHPUnit (toda a suite)
-3. **build** — assets + cache
+2. **security** — `composer audit` + `npm audit`
+3. **test** — PHPUnit (toda a suite)
 4. **deploy** — webhook Dokploy (opcional, precisa de `DOKPLOY_DEPLOY_URL`)
 
 Para activar o auto-deploy no Dokploy:
@@ -95,9 +106,10 @@ Para activar o auto-deploy no Dokploy:
 ### 6. Segurança
 - `APP_DEBUG=false` em produção
 - `BCRYPT_ROUNDS=12` (já definido)
-- Headers de segurança no Nginx (já configurados em `deploy/nginx/default.conf`)
+- Headers de segurança no Nginx (incluídos por `deploy/nginx/security-headers.conf`)
 - Rate limiting nas rotas públicas (já configurado: `throttle:public-submissions`)
-- Two-factor auth disponível via Fortify
+- Reset de password ativo via Fortify (envio por email; requer SMTP funcional)
+- 2FA não está ativa (existem colunas na BD, mas a feature não está ligada)
 
 ### 7. Monitorização
 - Logs: `LOG_CHANNEL=stack` com `LOG_LEVEL=error` em produção

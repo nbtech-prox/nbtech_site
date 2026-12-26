@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Admin;
 
+use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Str;
 
@@ -18,7 +19,7 @@ class StoreServiceRequest extends FormRequest
     /**
      * Get the validation rules that apply to the request.
      *
-     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
+     * @return array<string, ValidationRule|array<mixed>|string>
      */
     public function rules(): array
     {
@@ -27,7 +28,7 @@ class StoreServiceRequest extends FormRequest
             'description' => ['required', 'string'],
             'slug' => ['nullable', 'string', 'max:160', 'unique:services,slug'],
             'icon' => ['nullable', 'string', 'max:64'],
-            'image_url' => ['nullable', 'url', 'max:2048'],
+            'image_url' => ['nullable', 'url:http,https', 'max:2048'],
             'image_file' => ['nullable', 'image', 'max:5120'],
             'order' => ['nullable', 'integer', 'min:0'],
             'meta_title' => ['nullable', 'string', 'max:160'],

@@ -1,5 +1,3 @@
-import './bootstrap';
-
 import Alpine from 'alpinejs';
 
 window.Alpine = Alpine;
@@ -33,6 +31,97 @@ Alpine.data('themeSwitcher', () => ({
         this.resolvedMode = isDark ? 'dark' : 'light';
 
         document.documentElement.classList.toggle('dark', isDark);
+    },
+}));
+
+Alpine.data('quoteItemsForm', ({ items, taxRate, documentType, issueDate, dueDate }) => ({
+    items: Array.isArray(items) && items.length ? items : [{ description: '', quantity: '1.00', unit_price: '0.00' }],
+    taxRate: Number(taxRate) || 0,
+    documentType: documentType || 'proforma',
+    issueDate: issueDate || '',
+    dueDate: dueDate || '',
+    issueDateIso: '',
+    dueDateIso: '',
+    init() {
+        this.issueDateIso = this.toIso(this.issueDate);
+        this.dueDateIso = this.toIso(this.dueDate);
+    },
+    addItem() {
+        this.items.push({ description: '', quantity: '1.00', unit_price: '0.00' });
+    },
+    removeItem(index) {
+        if (this.items.length === 1) {
+            return;
+        }
+
+        this.items.splice(index, 1);
+    },
+    get subtotal() {
+        return this.items.reduce((sum, item) => sum + (Number(item.quantity || 0) * Number(item.unit_price || 0)), 0);
+    },
+    get taxTotal() {
+        return this.subtotal * (this.taxRate / 100);
+    },
+    get total() {
+        return this.subtotal + this.taxTotal;
+    },
+    formatCurrency(value) {
+        return new Intl.NumberFormat('pt-PT', { style: 'currency', currency: 'EUR' }).format(value || 0);
+    },
+    openPicker(type) {
+        const refName = type === 'issue' ? 'issuePicker' : 'duePicker';
+        const picker = this.$refs[refName];
+
+        if (!picker) {
+            return;
+        }
+
+        if (typeof picker.showPicker === 'function') {
+            picker.showPicker();
+
+            return;
+        }
+
+        picker.focus();
+        picker.click();
+    },
+    syncDisplayDate(type) {
+        if (type === 'issue') {
+            this.issueDate = this.fromIso(this.issueDateIso);
+
+            return;
+        }
+
+        this.dueDate = this.fromIso(this.dueDateIso);
+    },
+    normalizeDisplayDate(type) {
+        if (type === 'issue') {
+            this.issueDateIso = this.toIso(this.issueDate);
+            this.issueDate = this.fromIso(this.issueDateIso) || this.issueDate;
+
+            return;
+        }
+
+        this.dueDateIso = this.toIso(this.dueDate);
+        this.dueDate = this.fromIso(this.dueDateIso) || this.dueDate;
+    },
+    toIso(value) {
+        const match = String(value || '').trim().match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+
+        if (!match) {
+            return '';
+        }
+
+        return `${match[3]}-${match[2]}-${match[1]}`;
+    },
+    fromIso(value) {
+        const match = String(value || '').trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+
+        if (!match) {
+            return '';
+        }
+
+        return `${match[3]}/${match[2]}/${match[1]}`;
     },
 }));
 

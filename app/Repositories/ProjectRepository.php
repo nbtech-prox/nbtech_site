@@ -11,8 +11,8 @@ class ProjectRepository
     {
         return Project::query()
             ->when($search, fn ($query) => $query->where(function ($inner) use ($search): void {
-                $inner->where('title', 'like', "%{$search}%")
-                    ->orWhere('description', 'like', "%{$search}%");
+                $inner->whereLike('title', "%{$search}%")
+                    ->orWhereLike('description', "%{$search}%");
             }))
             ->when($category, fn ($query) => $query->where('category', $category))
             ->latest()
@@ -23,6 +23,7 @@ class ProjectRepository
     public function paginatePublished(): LengthAwarePaginator
     {
         return Project::query()
+            ->with('media')
             ->published()
             ->latest()
             ->paginate(9)
@@ -32,6 +33,7 @@ class ProjectRepository
     public function featured(int $limit = 3)
     {
         return Project::query()
+            ->with('media')
             ->published()
             ->featured()
             ->latest()

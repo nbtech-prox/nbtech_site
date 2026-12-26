@@ -68,7 +68,7 @@ class AdminContactMessageManagementTest extends TestCase
         $response = $this->actingAs($admin)->get(route('admin.messages.show', $message));
 
         $response->assertOk();
-        $response->assertSee('Aplicacao web');
+        $response->assertSee('Aplicação web');
         $response->assertSee('2.500-5.000 EUR');
         $response->assertSee('30-60 dias');
     }

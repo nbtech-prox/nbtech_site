@@ -1,29 +1,43 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" x-data="themeSwitcher" x-init="init" :data-theme="mode">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" x-data="themeSwitcher" :data-theme="mode">
 <head>
     @php
         $metaTitle = trim($__env->yieldContent('meta_title', $__env->yieldContent('title', 'NBTech')));
         $metaDescription = trim($__env->yieldContent('meta_description', 'NBTech desenvolve websites, aplicações web, mobile apps, plataformas digitais e automação.'));
-        $canonicalUrl = trim($__env->yieldContent('canonical', url()->current()));
+        $canonicalUrl = trim($__env->yieldContent('canonical'));
+        if ($canonicalUrl === '') {
+            $canonicalUrl = url()->current();
+            $page = request()->query('page');
+            if (is_numeric($page) && (int) $page > 1) {
+                $canonicalUrl .= '?page='.(int) $page;
+            }
+        }
         $ogType = trim($__env->yieldContent('og_type', 'website'));
+        $ogImage = trim($__env->yieldContent('og_image', url('/branding/logo/logo-clean.png')));
     @endphp
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="{{ $metaDescription }}">
+    @include('partials.favicon')
     <link rel="canonical" href="{{ $canonicalUrl }}">
     <meta property="og:title" content="{{ $metaTitle }}">
     <meta property="og:description" content="{{ $metaDescription }}">
     <meta property="og:type" content="{{ $ogType }}">
     <meta property="og:url" content="{{ $canonicalUrl }}">
+    <meta property="og:image" content="{{ $ogImage }}">
+    <meta property="og:locale" content="pt_PT">
+    <meta property="og:site_name" content="NBTech">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{{ $metaTitle }}">
     <meta name="twitter:description" content="{{ $metaDescription }}">
+    <meta name="twitter:image" content="{{ $ogImage }}">
     @hasSection('schema_json_ld')
         <script type="application/ld+json">
             @yield('schema_json_ld')
         </script>
     @endif
     <title>{{ $metaTitle }}</title>
+    @include('partials.theme-init')
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-[radial-gradient(circle_at_top_left,_rgba(220,228,241,0.7),_transparent_32%),linear-gradient(180deg,_#f7f9fc_0%,_#eef2f8_100%)] dark:bg-[radial-gradient(circle_at_top_left,_rgba(32,46,68,0.55),_transparent_28%),linear-gradient(180deg,_#0a0e15_0%,_#111722_100%)]">
@@ -37,7 +51,7 @@
                 <a href="{{ route('budget.index') }}" class="transition hover:text-brand-600 dark:hover:text-brand-300">Pedir avaliação inicial</a>
             </div>
         </div>
-        <header x-data="{ mobileOpen: false }" class="fixed inset-x-0 top-0 z-50 border-b border-[#dbe2ee] bg-white/84 backdrop-blur dark:border-[#2f3b4d] dark:bg-[#0b121d]/88">
+        <header x-data="{ mobileOpen: false }" class="sticky top-0 z-50 border-b border-[#dbe2ee] bg-white/84 backdrop-blur dark:border-[#2f3b4d] dark:bg-[#0b121d]/88">
             <div class="container-fluid flex h-20 items-center justify-between gap-5 py-3">
                 <a href="{{ route('home') }}" class="flex items-center gap-3">
                     <picture>
@@ -65,7 +79,7 @@
                     <a href="{{ route('services.index') }}" class="{{ request()->routeIs('services.*') ? 'text-brand-700 dark:text-brand-300' : 'hover:text-brand-600' }}">Serviços</a>
                     <a href="{{ route('portfolio.index') }}" class="{{ request()->routeIs('portfolio.*') ? 'text-brand-700 dark:text-brand-300' : 'hover:text-brand-600' }}">Portfólio</a>
                     <a href="{{ route('contact.index') }}" class="{{ request()->routeIs('contact.*') ? 'text-brand-700 dark:text-brand-300' : 'hover:text-brand-600' }}">Contacto</a>
-                    <a href="{{ route('budget.index') }}" class="btn-primary">Pedir orcamento</a>
+                    <a href="{{ route('budget.index') }}" class="btn-primary">Pedir orçamento</a>
                     @include('partials.theme-toggle')
                 </nav>
             </div>
@@ -75,11 +89,11 @@
                 <a href="{{ route('services.index') }}" class="block rounded-lg border px-3 py-2 {{ request()->routeIs('services.*') ? 'border-brand-400 bg-brand-50 text-brand-700 dark:border-brand-500 dark:bg-brand-900/20 dark:text-brand-300' : 'border-[#9ea9bc] dark:border-[#4e576a] dark:bg-[#212631]' }}">Serviços</a>
                 <a href="{{ route('portfolio.index') }}" class="block rounded-lg border px-3 py-2 {{ request()->routeIs('portfolio.*') ? 'border-brand-400 bg-brand-50 text-brand-700 dark:border-brand-500 dark:bg-brand-900/20 dark:text-brand-300' : 'border-[#9ea9bc] dark:border-[#4e576a] dark:bg-[#212631]' }}">Portfólio</a>
                 <a href="{{ route('contact.index') }}" class="block rounded-lg border px-3 py-2 {{ request()->routeIs('contact.*') ? 'border-brand-400 bg-brand-50 text-brand-700 dark:border-brand-500 dark:bg-brand-900/20 dark:text-brand-300' : 'border-[#9ea9bc] dark:border-[#4e576a] dark:bg-[#212631]' }}">Contacto</a>
-                <a href="{{ route('budget.index') }}" class="btn-primary w-full text-center">Pedir orcamento</a>
+                <a href="{{ route('budget.index') }}" class="btn-primary w-full text-center">Pedir orçamento</a>
             </nav>
         </header>
 
-        <main id="main-content" class="pt-20">
+        <main id="main-content">
             @yield('content')
         </main>
 

@@ -120,4 +120,36 @@ class Project extends Model implements HasMedia
 
         return $this->previewCoverUrl();
     }
+
+    public function schemaData(): array
+    {
+        $url = route('portfolio.show', $this);
+
+        return [
+            '@context' => 'https://schema.org',
+            '@graph' => [
+                [
+                    '@type' => 'CreativeWork',
+                    '@id' => $url.'#project',
+                    'name' => $this->title,
+                    'description' => $this->meta_description ?: $this->description,
+                    'url' => $url,
+                    'creator' => [
+                        '@type' => 'Organization',
+                        'name' => 'NBTech',
+                        'url' => route('home'),
+                    ],
+                ],
+                [
+                    '@type' => 'BreadcrumbList',
+                    '@id' => $url.'#breadcrumb',
+                    'itemListElement' => [
+                        ['@type' => 'ListItem', 'position' => 1, 'name' => 'Início', 'item' => route('home')],
+                        ['@type' => 'ListItem', 'position' => 2, 'name' => 'Portfólio', 'item' => route('portfolio.index')],
+                        ['@type' => 'ListItem', 'position' => 3, 'name' => $this->title, 'item' => $url],
+                    ],
+                ],
+            ],
+        ];
+    }
 }

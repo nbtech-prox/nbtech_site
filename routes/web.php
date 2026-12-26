@@ -11,11 +11,14 @@ use App\Http\Controllers\Web\BudgetRequestController;
 use App\Http\Controllers\Web\ContactController;
 use App\Http\Controllers\Web\HomeController;
 use App\Http\Controllers\Web\PortfolioController;
+use App\Http\Controllers\Web\SeoController;
 use App\Http\Controllers\Web\ServiceController;
 use App\Http\Controllers\Web\TestimonialSubmissionController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
+Route::get('/robots.txt', [SeoController::class, 'robots'])->name('robots');
+Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');
 Route::get('/servicos', ServiceController::class)->name('services.index');
 Route::get('/servicos/{service:slug}', [ServiceController::class, 'show'])->name('services.show');
 Route::get('/portfolio', [PortfolioController::class, 'index'])->name('portfolio.index');
@@ -37,6 +40,7 @@ Route::middleware(['auth', 'admin.role'])->prefix('admin')->name('admin.')->grou
     Route::get('quotes/{quote}/pdf/{type}', [AdminQuoteController::class, 'downloadDocument'])->name('quotes.pdf');
     Route::patch('quotes/{quote}/mark-invoiced', [AdminQuoteController::class, 'markInvoiced'])->name('quotes.mark-invoiced');
     Route::patch('quotes/{quote}/mark-paid', [AdminQuoteController::class, 'markPaid'])->name('quotes.mark-paid');
+    Route::patch('quotes/{quote}/cancel', [AdminQuoteController::class, 'cancel'])->name('quotes.cancel');
     Route::resource('services', AdminServiceController::class)->except('show');
     Route::resource('testimonials', AdminTestimonialController::class)->except('show');
     Route::patch('testimonials/{testimonial}/approve', [AdminTestimonialController::class, 'approve'])->name('testimonials.approve');

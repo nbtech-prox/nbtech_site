@@ -4,23 +4,6 @@
 @section('meta_description', 'Conhece os serviços da NBTech: websites, aplicações web, mobile apps, plataformas digitais e automação para empresas que querem crescer com clareza e eficiência.')
 
 @section('content')
-    @php
-        $normalizeMediaUrl = static function (?string $url): ?string {
-            if (! $url) {
-                return null;
-            }
-
-            $host = parse_url($url, PHP_URL_HOST);
-            $path = parse_url($url, PHP_URL_PATH);
-
-            if (in_array($host, ['localhost', '127.0.0.1'], true) && $path) {
-                return $path;
-            }
-
-            return $url;
-        };
-    @endphp
-
     <section class="container-fluid py-20">
         <div class="max-w-6xl space-y-8" data-reveal>
             <span class="chip-brand">Serviços</span>
@@ -59,7 +42,7 @@
 
                         @if ($service->image_url)
                             <div class="mt-5 overflow-hidden rounded-2xl border border-[#dbe2ed] dark:border-[#334053]">
-                                <img src="{{ $normalizeMediaUrl($service->image_url) }}" alt="Imagem do serviço {{ $service->title }}" class="h-44 w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy">
+                                <img src="{{ \App\Support\MediaUrl::normalize($service->image_url) }}" alt="Imagem do serviço {{ $service->title }}" class="h-44 w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy">
                             </div>
                         @endif
 
@@ -92,7 +75,7 @@
                 <h2 class="mt-4 font-display text-2xl leading-[1.02] sm:text-3xl xl:text-[2.15rem]">Se não tens a certeza do serviço certo, começamos pelo contexto.</h2>
                 <p class="mt-4 text-sm leading-7 text-[#4e576a] dark:text-[#dce3ee]">Partilha o estado atual do projeto e a NBTech ajuda-te a perceber onde está a prioridade com mais impacto — seja lançar, melhorar conversão, estruturar plataforma ou automatizar processos.</p>
                 <div class="mt-6 flex flex-wrap items-center gap-4">
-                    <a href="{{ route('budget.index') }}" class="btn-primary">Pedir orcamento</a>
+                    <a href="{{ route('budget.index') }}" class="btn-primary">Pedir orçamento</a>
                     <a href="{{ route('contact.index') }}" class="btn-secondary">Falar connosco</a>
                 </div>
             </article>

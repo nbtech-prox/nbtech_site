@@ -35,10 +35,23 @@ class ContactSubmissionTest extends TestCase
             'type' => 'contact',
         ]);
 
-        Mail::assertSent(NewContactMessageMail::class, function (NewContactMessageMail $mail): bool {
+        Mail::assertQueued(NewContactMessageMail::class, function (NewContactMessageMail $mail): bool {
             return $mail->hasTo('info@nbtech.pt')
                 && $mail->message->email === 'rita@empresa.pt';
         });
+    }
+
+    public function test_contact_form_validation_messages_are_in_portuguese(): void
+    {
+        $response = $this->from(route('contact.index'))->post(route('contact.store'), [
+            'email' => 'invalido',
+        ]);
+
+        $response->assertSessionHasErrors(['name', 'email', 'message']);
+        $this->assertSame(
+            'O campo nome é obrigatório.',
+            session('errors')->first('name'),
+        );
     }
 
     public function test_contact_form_still_succeeds_when_mail_delivery_fails(): void

@@ -15,19 +15,19 @@ class AdminUserSeeder extends Seeder
         Role::findOrCreate('admin');
 
         $admin = User::query()->firstOrNew([
-            'email' => env('ADMIN_EMAIL', 'admin@nbtech.pt'),
+            'email' => config('admin.email', 'admin@nbtech.pt'),
         ]);
 
-        $admin->name = env('ADMIN_NAME', 'Admin NBTech');
+        $admin->name = config('admin.name', 'Admin NBTech');
 
-        if (! $admin->exists || env('ADMIN_FORCE_RESET_PASSWORD', false)) {
-            $password = env('ADMIN_PASSWORD');
+        if (! $admin->exists || config('admin.force_reset_password', false)) {
+            $password = config('admin.password');
 
-            if (app()->environment('production') && ! $password) {
-                throw new RuntimeException('ADMIN_PASSWORD must be set in production.');
+            if (! is_string($password) || $password === '') {
+                throw new RuntimeException('ADMIN_PASSWORD must be set.');
             }
 
-            $admin->password = Hash::make($password ?: 'NBTechAdmin!2026');
+            $admin->password = Hash::make($password);
         }
 
         $admin->save();

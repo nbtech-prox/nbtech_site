@@ -1,5 +1,7 @@
 # Estado do Projeto NBTech
 
+> Nota: estado mais recente em `docs/SESSION_CONTEXT.md` e `docs/AUDIT-2026-12-26.md`.
+
 ## Data
 - 2026-03-07
 

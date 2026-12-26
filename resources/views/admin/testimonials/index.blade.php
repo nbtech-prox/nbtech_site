@@ -27,7 +27,7 @@
                 <tr><th class="px-4 py-3">Nome</th><th class="px-4 py-3">Empresa</th><th class="px-4 py-3 text-center">Pontuação</th><th class="px-4 py-3 text-center">Estado</th><th class="px-4 py-3 text-center">Ações</th></tr>
             </thead>
             <tbody>
-                @foreach ($testimonials as $testimonial)
+                @forelse ($testimonials as $testimonial)
                     <tr class="border-b border-slate-100 dark:border-slate-900">
                         <td class="px-4 py-3">{{ $testimonial->name }}</td>
                         <td class="px-4 py-3">{{ $testimonial->company }}</td>
@@ -69,7 +69,11 @@
                             </div>
                         </td>
                     </tr>
-                @endforeach
+                @empty
+                    <tr>
+                        <td colspan="5" class="px-4 py-6 text-center text-slate-500 dark:text-slate-400">Sem testemunhos.</td>
+                    </tr>
+                @endforelse
             </tbody>
         </table>
     </div>

@@ -1,23 +1,8 @@
 @php
     $project = $project ?? null;
 
-    $normalizeMediaUrl = static function (?string $url): ?string {
-        if (! $url) {
-            return null;
-        }
-
-        $host = parse_url($url, PHP_URL_HOST);
-        $path = parse_url($url, PHP_URL_PATH);
-
-        if (in_array($host, ['localhost', '127.0.0.1'], true) && $path) {
-            return $path;
-        }
-
-        return $url;
-    };
-
-    $currentCoverUrl = $normalizeMediaUrl($project?->previewCoverUrl());
-    $currentOgUrl = $normalizeMediaUrl($project?->previewOgUrl());
+    $currentCoverUrl = \App\Support\MediaUrl::normalize($project?->previewCoverUrl());
+    $currentOgUrl = \App\Support\MediaUrl::normalize($project?->previewOgUrl());
     $currentGallery = collect($project?->previewGalleryItems() ?? []);
 @endphp
 
@@ -126,7 +111,7 @@
                 <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-300">Galeria atual ({{ $currentGallery->count() }})</p>
                 <div class="grid grid-cols-3 gap-2">
                     @foreach ($currentGallery->take(6) as $item)
-                        <img src="{{ $normalizeMediaUrl($item['src'] ?? null) }}" alt="{{ $item['alt'] ?? 'Imagem atual da galeria' }}" class="h-16 w-full rounded-md object-cover">
+                        <img src="{{ \App\Support\MediaUrl::normalize($item['src'] ?? null) }}" alt="{{ $item['alt'] ?? 'Imagem atual da galeria' }}" class="h-16 w-full rounded-md object-cover">
                     @endforeach
                 </div>
                 @if ($currentGallery->count() > 6)

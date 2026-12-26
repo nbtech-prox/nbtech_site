@@ -24,7 +24,7 @@
                 </tr>
             </thead>
             <tbody>
-                @foreach ($projects as $project)
+                @forelse ($projects as $project)
                     <tr class="border-b border-slate-100 dark:border-slate-900">
                         <td class="px-4 py-3">{{ $project->title }}</td>
                         <td class="px-4 py-3">{{ $project->category }}</td>
@@ -44,7 +44,11 @@
                             </div>
                         </td>
                     </tr>
-                @endforeach
+                @empty
+                    <tr>
+                        <td colspan="4" class="px-4 py-6 text-center text-slate-500 dark:text-slate-400">Sem projetos.</td>
+                    </tr>
+                @endforelse
             </tbody>
         </table>
     </div>

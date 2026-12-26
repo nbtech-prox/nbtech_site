@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Admin;
 
 use App\Support\TestimonialStatuses;
+use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
 class UpdateTestimonialRequest extends FormRequest
@@ -18,14 +19,14 @@ class UpdateTestimonialRequest extends FormRequest
     /**
      * Get the validation rules that apply to the request.
      *
-     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
+     * @return array<string, ValidationRule|array<mixed>|string>
      */
     public function rules(): array
     {
         return [
             'name' => ['required', 'string', 'max:120'],
             'company' => ['nullable', 'string', 'max:120'],
-            'company_url' => ['nullable', 'url', 'max:255'],
+            'company_url' => ['nullable', 'url:http,https', 'max:255'],
             'quote' => ['required', 'string', 'max:1200'],
             'rating' => ['required', 'integer', 'min:1', 'max:5'],
             'status' => ['required', 'string', 'in:'.implode(',', TestimonialStatuses::values())],

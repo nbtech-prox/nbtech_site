@@ -20,12 +20,10 @@ class PortfolioController extends Controller
     {
         abort_if(! $project->published, 404);
 
-        $galleryMedia = $project->getMedia('gallery');
         $galleryItems = $project->previewGalleryItems();
 
         return view('web.portfolio.show', [
             'project' => $project,
-            'gallery' => $galleryMedia,
             'galleryItems' => $galleryItems,
             'cover' => $project->previewCoverUrl(),
             'ogImage' => $project->previewOgUrl(),

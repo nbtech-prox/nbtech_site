@@ -26,35 +26,18 @@
             'inLanguage' => 'pt-PT',
         ],
     ],
-], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}
+], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) !!}
 @endsection
 
 @section('content')
-    @php
-        $normalizeMediaUrl = static function (?string $url): ?string {
-            if (! $url) {
-                return null;
-            }
-
-            $host = parse_url($url, PHP_URL_HOST);
-            $path = parse_url($url, PHP_URL_PATH);
-
-            if (in_array($host, ['localhost', '127.0.0.1'], true) && $path) {
-                return $path;
-            }
-
-            return $url;
-        };
-    @endphp
-
     <section class="container-fluid relative py-14 md:py-28">
         <div class="pointer-events-none absolute inset-x-0 top-4 -z-10 h-72 rounded-[3rem] bg-[radial-gradient(circle_at_top_left,_rgba(59,130,246,0.12),_transparent_34%),radial-gradient(circle_at_top_right,_rgba(249,115,22,0.12),_transparent_24%)] blur-3xl"></div>
         <div class="pointer-events-none absolute right-[8%] top-20 -z-10 h-40 w-40 rounded-full border border-[#d6deea] bg-white/30 blur-sm dark:border-[#334053] dark:bg-white/5"></div>
         <div class="grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
             <div class="space-y-8" data-reveal>
-                <span class="chip-brand">Estratégia, design e tecnologia aplicada ao negocio</span>
+                <span class="chip-brand">Estratégia, design e tecnologia aplicada ao negócio</span>
                 <div class="max-w-4xl space-y-5">
-                    <h1 class="font-display text-xl leading-[1.15] text-zinc-900 dark:text-[#f3ede4] sm:text-3xl md:text-4xl xl:text-[2.35rem]">Produtos digitais mais claros, mais fortes e mais preparados para crescer.</h1>
+                    <h1 class="font-display text-2xl leading-[1.1] text-zinc-900 dark:text-[#f3ede4] sm:text-4xl md:text-5xl xl:text-[3rem]">Produtos digitais mais claros, mais fortes e mais preparados para crescer.</h1>
                     <p class="max-w-3xl text-lg leading-8 text-[#4e576a] dark:text-[#dbe2ec]">A NBTech ajuda empresas a lançar websites, plataformas, aplicações e automações com foco em clareza comercial, estrutura técnica sólida e execução sem ruído.</p>
                 </div>
                 <div class="flex flex-wrap items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6a7387] dark:text-[#b7c0cf]">
@@ -63,7 +46,7 @@
                     <span class="rounded-full border border-[#d6deea] px-3 py-1 dark:border-[#334053]">Crescimento sustentável</span>
                 </div>
                 <div class="flex flex-wrap items-center gap-4">
-                    <a href="{{ route('budget.index') }}" class="btn-primary" data-analytics-event="budget_request_clicked" data-analytics-context="home_hero" data-analytics-label="primary">Pedir orcamento</a>
+                    <a href="{{ route('budget.index') }}" class="btn-primary" data-analytics-event="budget_request_clicked" data-analytics-context="home_hero" data-analytics-label="primary">Pedir orçamento</a>
                     <a href="{{ route('contact.index') }}" class="btn-secondary" data-analytics-event="contact_clicked" data-analytics-context="home_hero" data-analytics-label="secondary">Contacto geral</a>
                     <a href="{{ route('portfolio.index') }}" class="text-sm font-semibold text-brand-700 transition hover:text-brand-600 dark:text-brand-300 dark:hover:text-brand-200" data-analytics-event="portfolio_clicked" data-analytics-context="home_hero" data-analytics-label="cases">Ver casos de estudo</a>
                 </div>
@@ -73,7 +56,7 @@
                         <p class="mt-3 text-sm leading-6 text-[#334155] dark:text-[#dce3ee]">Mensagens, estruturas e interfaces pensadas para ajudar o visitante a perceber valor mais depressa.</p>
                     </article>
                     <article class="rounded-2xl border border-[#cbd3e1] bg-white/80 p-5 dark:border-[#313b4d] dark:bg-[#111823]">
-                        <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-600">Execucao</p>
+                        <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-600">Execução</p>
                         <p class="mt-3 text-sm leading-6 text-[#334155] dark:text-[#dce3ee]">Planeamento pragmático, prioridades bem escolhidas e entregas que evoluem sem desperdício.</p>
                     </article>
                     <article class="rounded-2xl border border-[#cbd3e1] bg-white/80 p-5 dark:border-[#313b4d] dark:bg-[#111823]">
@@ -85,7 +68,7 @@
             <div class="space-y-4" data-reveal>
                 <article class="rounded-[2rem] border border-[#cad4e3] bg-white/85 p-6 shadow-[0_30px_80px_-50px_rgba(15,23,42,0.55)] backdrop-blur dark:border-[#2f3b4d] dark:bg-[#101722]/90">
                     <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-600">Processo</p>
-                    <h2 class="mt-3 font-display text-2xl leading-none sm:text-3xl">Avancar com clareza antes de investir mal.</h2>
+                    <h2 class="mt-3 font-display text-2xl leading-none sm:text-3xl">Avançar com clareza antes de investir mal.</h2>
                     <div class="mt-6 space-y-4">
                         @foreach ([
                             ['step' => '01', 'title' => 'Diagnóstico', 'text' => 'Percebemos contexto, objetivo e principal bloqueio.'],
@@ -109,8 +92,8 @@
             <div class="rounded-[2rem] border border-[#b8c1cf] bg-white/80 p-6 dark:border-[#373f4e] dark:bg-[#10151f] md:p-8" data-reveal>
                 <div class="mb-6 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
                     <div class="space-y-3">
-                        <span class="chip-brand">Confianca</span>
-                        <h2 class="font-display text-2xl leading-none sm:text-4xl md:text-5xl">Empresas que ja confiaram na NBTech</h2>
+                        <span class="chip-brand">Confiança</span>
+                        <h2 class="font-display text-2xl leading-none sm:text-4xl md:text-5xl">Empresas que já confiaram na NBTech</h2>
                     </div>
                     <p class="max-w-2xl text-sm text-[#4e576a] dark:text-[#e0e4eb]">Prova social relevante reduz risco percebido e ajuda a transformar interesse em contacto qualificado.</p>
                 </div>
@@ -144,23 +127,23 @@
             <article class="rounded-2xl border border-[#b8c1cf] bg-white/80 p-5 dark:border-[#373f4e] dark:bg-[#121926]">
                 <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-600">Para crescer</p>
                 <h3 class="mt-2 text-xl font-semibold">Mais clareza comercial</h3>
-                <p class="mt-2 text-sm text-[#4e576a] dark:text-[#dbe2ec]">Sites e paginas que comunicam melhor, convencem mais e conduzem a uma acao clara.</p>
+                <p class="mt-2 text-sm text-[#4e576a] dark:text-[#dbe2ec]">Sites e páginas que comunicam melhor, convencem mais e conduzem a uma ação clara.</p>
             </article>
             <article class="rounded-2xl border border-[#b8c1cf] bg-white/80 p-5 dark:border-[#373f4e] dark:bg-[#121926]">
                 <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-600">Para operar</p>
-                <h3 class="mt-2 text-xl font-semibold">Mais eficiencia interna</h3>
-                <p class="mt-2 text-sm text-[#4e576a] dark:text-[#dbe2ec]">Automacoes e plataformas para reduzir trabalho manual, erros e dependencia de processos dispersos.</p>
+                <h3 class="mt-2 text-xl font-semibold">Mais eficiência interna</h3>
+                <p class="mt-2 text-sm text-[#4e576a] dark:text-[#dbe2ec]">Automações e plataformas para reduzir trabalho manual, erros e dependência de processos dispersos.</p>
             </article>
             <article class="rounded-2xl border border-[#b8c1cf] bg-white/80 p-5 dark:border-[#373f4e] dark:bg-[#121926]">
                 <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-600">Para escalar</p>
-                <h3 class="mt-2 text-xl font-semibold">Base tecnica mais solida</h3>
-                <p class="mt-2 text-sm text-[#4e576a] dark:text-[#dbe2ec]">Arquitetura e implementacao pensadas para suportar evolucao sem recomeçar sempre do zero.</p>
+                <h3 class="mt-2 text-xl font-semibold">Base técnica mais sólida</h3>
+                <p class="mt-2 text-sm text-[#4e576a] dark:text-[#dbe2ec]">Arquitetura e implementação pensadas para suportar evolução sem recomeçar sempre do zero.</p>
             </article>
         </div>
         <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
             @foreach ($services as $service)
                 @php
-                    $serviceImage = $normalizeMediaUrl($service->image_url);
+                    $serviceImage = \App\Support\MediaUrl::normalize($service->image_url);
                 @endphp
                 <article class="rounded-[1.6rem] border border-[#cad4e3] bg-white/90 p-6 transition-transform duration-200 hover:-translate-y-0.5 dark:border-[#2f3b4d] dark:bg-[#111823]" data-reveal>
                     @if ($serviceImage)
@@ -171,7 +154,7 @@
                     <h3 class="mb-2 text-xl font-semibold">{{ $service->title }}</h3>
                     <p class="text-sm text-[#4e576a] dark:text-[#e0e4eb]">{{ $service->description }}</p>
                     <div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#d4dbe7] pt-4 text-xs font-semibold uppercase tracking-[0.14em] text-[#667086] dark:border-[#333f52] dark:text-[#b6c0cf]">
-                        <span>Planeamento + execucao</span>
+                        <span>Planeamento + execução</span>
                         <a href="{{ route('services.show', $service) }}" class="text-brand-600 transition group-hover:translate-x-0.5">Ver serviço</a>
                     </div>
                 </article>
@@ -191,12 +174,8 @@
             @forelse ($featuredProjects as $project)
                 @php
                     $coverUrl = $project->previewCoverUrl();
-                    $coverHost = $coverUrl ? parse_url($coverUrl, PHP_URL_HOST) : null;
-                    $coverPath = $coverUrl ? parse_url($coverUrl, PHP_URL_PATH) : null;
-                    $resolvedCover = in_array($coverHost, ['localhost', '127.0.0.1'], true) && $coverPath
-                        ? $coverPath
-                        : $coverUrl;
-                    $imageSrc = $resolvedCover ?: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80';
+                    $imageSrc = \App\Support\MediaUrl::normalize($coverUrl)
+                        ?: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80';
                     $mediaVersion = $project->getFirstMedia('cover')?->updated_at?->timestamp
                         ?? $project->updated_at?->timestamp
                         ?? now()->timestamp;
@@ -229,17 +208,17 @@
             <article class="rounded-[1.6rem] border border-[#cad4e3] bg-white/90 p-6 dark:border-[#2f3b4d] dark:bg-[#111823]" data-reveal>
                 <p class="text-xs font-semibold uppercase tracking-[0.16em] text-brand-600">Passo 1</p>
                 <h2 class="mt-3 text-2xl font-semibold">Partilhas o contexto</h2>
-                <p class="mt-3 text-sm text-[#4e576a] dark:text-[#e0e4eb]">Objetivo, prazo, bloqueios e o que ja existe. Quanto mais claro o contexto, melhor o plano.</p>
+                <p class="mt-3 text-sm text-[#4e576a] dark:text-[#e0e4eb]">Objetivo, prazo, bloqueios e o que já existe. Quanto mais claro o contexto, melhor o plano.</p>
             </article>
             <article class="rounded-[1.6rem] border border-[#cad4e3] bg-white/90 p-6 dark:border-[#2f3b4d] dark:bg-[#111823]" data-reveal>
                 <p class="text-xs font-semibold uppercase tracking-[0.16em] text-brand-600">Passo 2</p>
-                <h2 class="mt-3 text-2xl font-semibold">Recebes direcao</h2>
-                <p class="mt-3 text-sm text-[#4e576a] dark:text-[#e0e4eb]">Respondemos com enquadramento tecnico, prioridade recomendada e proximos passos objetivos.</p>
+                <h2 class="mt-3 text-2xl font-semibold">Recebes direção</h2>
+                <p class="mt-3 text-sm text-[#4e576a] dark:text-[#e0e4eb]">Respondemos com enquadramento técnico, prioridade recomendada e próximos passos objetivos.</p>
             </article>
             <article class="rounded-[1.6rem] border border-[#cad4e3] bg-white/90 p-6 dark:border-[#2f3b4d] dark:bg-[#111823]" data-reveal>
                 <p class="text-xs font-semibold uppercase tracking-[0.16em] text-brand-600">Passo 3</p>
-                <h2 class="mt-3 text-2xl font-semibold">Avancamos com execucao</h2>
-                <p class="mt-3 text-sm text-[#4e576a] dark:text-[#e0e4eb]">Implementacao com foco em rapidez, qualidade e impacto comercial real.</p>
+                <h2 class="mt-3 text-2xl font-semibold">Avançamos com execução</h2>
+                <p class="mt-3 text-sm text-[#4e576a] dark:text-[#e0e4eb]">Implementação com foco em rapidez, qualidade e impacto comercial real.</p>
             </article>
         </div>
     </section>
@@ -254,7 +233,7 @@
                 <div class="space-y-4">
                     <p class="max-w-2xl text-sm leading-7 text-[#4e576a] dark:text-[#e0e4eb]">Partilha o teu objetivo e a NBTech responde com direção técnica, prioridade recomendada e um caminho claro para avançar.</p>
                     <div class="flex flex-wrap items-center gap-4">
-                        <a href="{{ route('budget.index') }}" class="btn-primary" data-analytics-event="budget_request_clicked" data-analytics-context="home_final_cta" data-analytics-label="primary">Pedir orcamento</a>
+                        <a href="{{ route('budget.index') }}" class="btn-primary" data-analytics-event="budget_request_clicked" data-analytics-context="home_final_cta" data-analytics-label="primary">Pedir orçamento</a>
                         <a href="{{ route('contact.index') }}" class="btn-secondary">Falar connosco</a>
                     </div>
                 </div>

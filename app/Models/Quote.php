@@ -6,10 +6,12 @@ use App\Support\QuoteStatuses;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Quote extends Model
 {
     use HasFactory;
+    use SoftDeletes;
 
     protected $fillable = [
         'number',
@@ -57,5 +59,10 @@ class Quote extends Model
     public function canMarkPaid(): bool
     {
         return $this->status === QuoteStatuses::EMITTED;
+    }
+
+    public function canCancel(): bool
+    {
+        return in_array($this->status, [QuoteStatuses::DRAFT, QuoteStatuses::EMITTED], true);
     }
 }

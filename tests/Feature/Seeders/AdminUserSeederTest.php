@@ -32,14 +32,50 @@ class AdminUserSeederTest extends TestCase
         $this->assertTrue($user->hasRole('admin'));
     }
 
+    public function test_admin_user_seeder_creates_admin_with_configured_password(): void
+    {
+        Role::findOrCreate('admin');
+        config([
+            'admin.email' => 'admin@nbtech.pt',
+            'admin.name' => 'Admin NBTech',
+            'admin.password' => 'UmaPasswordForte!2026',
+            'admin.force_reset_password' => false,
+        ]);
+
+        app(AdminUserSeeder::class)->run();
+
+        $user = User::query()->where('email', 'admin@nbtech.pt')->firstOrFail();
+
+        $this->assertTrue(Hash::check('UmaPasswordForte!2026', $user->password));
+        $this->assertTrue($user->hasRole('admin'));
+    }
+
+    public function test_admin_user_seeder_requires_password_for_new_admin(): void
+    {
+        Role::findOrCreate('admin');
+        config([
+            'admin.email' => 'admin@nbtech.pt',
+            'admin.password' => null,
+            'admin.force_reset_password' => false,
+        ]);
+
+        $this->expectException(RuntimeException::class);
+        $this->expectExceptionMessage('ADMIN_PASSWORD must be set.');
+
+        app(AdminUserSeeder::class)->run();
+    }
+
     public function test_admin_user_seeder_requires_password_in_production_for_new_admin(): void
     {
         $this->app->detectEnvironment(fn () => 'production');
-        putenv('ADMIN_PASSWORD');
-        unset($_ENV['ADMIN_PASSWORD'], $_SERVER['ADMIN_PASSWORD']);
+        config([
+            'admin.email' => 'admin@nbtech.pt',
+            'admin.password' => null,
+            'admin.force_reset_password' => false,
+        ]);
 
         $this->expectException(RuntimeException::class);
-        $this->expectExceptionMessage('ADMIN_PASSWORD must be set in production.');
+        $this->expectExceptionMessage('ADMIN_PASSWORD must be set.');
 
         app(AdminUserSeeder::class)->run();
     }

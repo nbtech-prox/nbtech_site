@@ -33,7 +33,7 @@
                 </tr>
             </thead>
             <tbody>
-                @foreach ($messages as $message)
+                @forelse ($messages as $message)
                     <tr class="border-b border-slate-100 dark:border-slate-900">
                         <td class="px-4 py-3">{{ $message->name }}</td>
                         <td class="px-4 py-3">{{ $message->email }}</td>
@@ -59,7 +59,11 @@
                             </div>
                         </td>
                     </tr>
-                @endforeach
+                @empty
+                    <tr>
+                        <td colspan="6" class="px-4 py-6 text-center text-slate-500 dark:text-slate-400">Sem mensagens.</td>
+                    </tr>
+                @endforelse
             </tbody>
         </table>
     </div>

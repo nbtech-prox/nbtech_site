@@ -13,6 +13,8 @@ use App\Support\QuoteDocumentTypes;
 use App\Support\QuoteStatuses;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 class QuoteController extends Controller
@@ -75,6 +77,7 @@ class QuoteController extends Controller
             'documentTypes' => QuoteDocumentTypes::labels(),
             'canMarkInvoiced' => $quote->canMarkInvoiced(),
             'canMarkPaid' => $quote->canMarkPaid(),
+            'canCancel' => $quote->canCancel(),
         ]);
     }
 
@@ -105,17 +108,21 @@ class QuoteController extends Controller
         return back()->with('status', 'Orçamento atualizado com sucesso.');
     }
 
-    public function destroy(Quote $quote): RedirectResponse
+    public function destroy(Quote $quote, QuoteService $service): RedirectResponse
     {
         $this->authorize('delete', $quote);
 
-        $quote->delete();
+        try {
+            $service->delete($quote);
+        } catch (ValidationException $exception) {
+            return back()->with('error', $exception->getMessage());
+        }
 
         return redirect()->route('admin.quotes.index')
             ->with('status', 'Orçamento removido com sucesso.');
     }
 
-    public function downloadDocument(Quote $quote, string $type, DownloadQuoteDocument $downloadQuoteDocument)
+    public function downloadDocument(Quote $quote, string $type, DownloadQuoteDocument $downloadQuoteDocument): Response
     {
         $this->authorize('view', $quote);
 
@@ -138,5 +145,14 @@ class QuoteController extends Controller
         $service->markPaid($quote);
 
         return back()->with('status', 'Orçamento marcado como pago.');
+    }
+
+    public function cancel(Quote $quote, QuoteService $service): RedirectResponse
+    {
+        $this->authorize('update', $quote);
+
+        $service->cancel($quote);
+
+        return back()->with('status', 'Orçamento cancelado.');
     }
 }

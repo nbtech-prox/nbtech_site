@@ -19,7 +19,7 @@ class HomeViewModel
         return [
             'services' => rescue(fn () => $this->services->allOrdered(), collect()),
             'featuredProjects' => rescue(fn () => $this->projects->featured(6), collect()),
-            'testimonials' => rescue(fn () => $this->testimonials->latest(6), collect()),
+            'testimonials' => rescue(fn () => $this->testimonials->latest(3), collect()),
         ];
     }
 }

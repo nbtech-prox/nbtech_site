@@ -48,9 +48,9 @@ class ProjectController extends Controller
 
         $project = $action->handle(
             data: $data,
-            coverPath: $request->file('cover_image')?->getRealPath(),
-            galleryPaths: collect($request->file('gallery_images', []))->map->getRealPath()->all(),
-            ogPath: $request->file('og_image')?->getRealPath(),
+            cover: $request->file('cover_image'),
+            gallery: (array) $request->file('gallery_images', []),
+            og: $request->file('og_image'),
         );
 
         return redirect()->route('admin.projects.edit', $project)
@@ -75,9 +75,9 @@ class ProjectController extends Controller
         $action->handle(
             project: $project,
             data: $data,
-            coverPath: $request->file('cover_image')?->getRealPath(),
-            galleryPaths: collect($request->file('gallery_images', []))->map->getRealPath()->all(),
-            ogPath: $request->file('og_image')?->getRealPath(),
+            cover: $request->file('cover_image'),
+            gallery: (array) $request->file('gallery_images', []),
+            og: $request->file('og_image'),
         );
 
         return back()->with('status', 'Projeto atualizado com sucesso.');

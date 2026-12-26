@@ -3,9 +3,12 @@
 namespace App\Services;
 
 use App\DTOs\TestimonialData;
+use App\Mail\NewTestimonialMail;
 use App\Models\Testimonial;
 use App\Repositories\TestimonialRepository;
 use App\Support\TestimonialStatuses;
+use Illuminate\Support\Facades\Mail;
+use Throwable;
 
 class TestimonialService
 {
@@ -21,7 +24,7 @@ class TestimonialService
      */
     public function createFromPublic(array $payload): Testimonial
     {
-        return $this->testimonials->create([
+        $testimonial = $this->testimonials->create([
             'name' => $payload['name'],
             'company' => $payload['company'] ?? null,
             'company_url' => $payload['company_url'] ?? null,
@@ -29,6 +32,14 @@ class TestimonialService
             'rating' => (int) ($payload['rating'] ?? 5),
             'status' => TestimonialStatuses::PENDING,
         ]);
+
+        try {
+            Mail::to(config('mail.recipients.testimonial'))->queue(new NewTestimonialMail($testimonial));
+        } catch (Throwable $exception) {
+            report($exception);
+        }
+
+        return $testimonial;
     }
 
     public function update(Testimonial $testimonial, TestimonialData $data): Testimonial

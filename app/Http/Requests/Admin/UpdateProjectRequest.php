@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Admin;
 
+use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
@@ -19,7 +20,7 @@ class UpdateProjectRequest extends FormRequest
     /**
      * Get the validation rules that apply to the request.
      *
-     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
+     * @return array<string, ValidationRule|array<mixed>|string>
      */
     public function rules(): array
     {
@@ -30,7 +31,7 @@ class UpdateProjectRequest extends FormRequest
             'slug' => ['required', 'string', 'max:180', 'alpha_dash', Rule::unique('projects', 'slug')->ignore($projectId)],
             'description' => ['required', 'string'],
             'technologies' => ['nullable', 'string'],
-            'project_url' => ['nullable', 'url', 'max:255'],
+            'project_url' => ['nullable', 'url:http,https', 'max:255'],
             'category' => ['required', 'string', 'max:100'],
             'featured' => ['nullable', 'boolean'],
             'published' => ['nullable', 'boolean'],

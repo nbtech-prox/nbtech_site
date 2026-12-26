@@ -32,6 +32,13 @@
                     <button type="submit" class="btn-secondary">Marcar como pago</button>
                 </form>
             @endif
+            @if ($canCancel)
+                <form method="POST" action="{{ route('admin.quotes.cancel', $quote) }}">
+                    @csrf
+                    @method('PATCH')
+                    <button type="submit" class="btn-secondary">Cancelar orçamento</button>
+                </form>
+            @endif
             <a href="{{ route('admin.quotes.edit', $quote) }}" class="btn-primary">Editar</a>
         </div>
     </div>

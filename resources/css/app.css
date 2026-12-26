@@ -74,20 +74,20 @@ body {
     }
 }
 
-[data-reveal] {
+html.js [data-reveal] {
     opacity: 0;
     transform: translateY(12px);
     transition: transform 0.52s cubic-bezier(.22, .75, .2, 1), opacity 0.52s ease;
     will-change: transform, opacity;
 }
 
-[data-reveal].revealed {
+html.js [data-reveal].revealed {
     opacity: 1;
     transform: translateY(0);
 }
 
 @media (prefers-reduced-motion: reduce) {
-    [data-reveal] {
+    html.js [data-reveal] {
         opacity: 1;
         transform: none;
         transition: none;

@@ -2,11 +2,12 @@
 Guide for coding agents working in this repository.
 
 ## Repo Snapshot
-- Laravel 12 + PHP 8.2+
+- Laravel 12 + PHP 8.4+
 - Blade + Tailwind CSS v4 + Alpine.js + Vite
 - PHPUnit 11 via `php artisan test` / `./vendor/bin/phpunit`
 - Formatting via Laravel Pint
 - App structure: controllers -> form requests -> DTOs -> services/actions -> repositories -> models
+- Estado atual, decisões e auditoria: `docs/AUDIT-2026-12-26.md` e `docs/SESSION_CONTEXT.md`
 
 ## Rule Sources
 - No `.cursor/rules/` directory found
@@ -105,6 +106,7 @@ php artisan test --profile
 - `phpunit.xml` uses PostgreSQL and expects `nbtech_test`
 - Many tests use `RefreshDatabase`
 - Ensure the test DB exists before running DB-backed tests
+- If local PostgreSQL requires a password, pass `DB_HOST`, `DB_PORT`, `DB_USERNAME` and `DB_PASSWORD` as environment variables (they take precedence over `phpunit.xml`)
 - Do not copy secrets from `.env` or test config into docs, commits, or logs
 
 ## Architecture Rules

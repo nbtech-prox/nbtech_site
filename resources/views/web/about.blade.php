@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Sobre a NBTech')
+@section('title', 'Sobre | NBTech')
+@section('meta_description', 'Conhece a NBTech: estratégia, design e engenharia para websites, plataformas, aplicações mobile e automação orientados a resultado.')
 
 @section('content')
     <section class="container-fluid py-20">

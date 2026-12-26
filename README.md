@@ -4,7 +4,7 @@ Site institucional + painel admin da NBTech, construído com Laravel 12 e Vite.
 
 ## Stack
 
-- Laravel 12 (PHP 8.3)
+- Laravel 12 (PHP 8.4+)
 - Blade + Tailwind CSS + Vite
 - PostgreSQL
 - DomPDF para documentos (orçamentos, proforma, fatura/recibo)
@@ -33,6 +33,7 @@ cp .env.example .env
 php artisan key:generate
 createdb -h 127.0.0.1 -U postgres nbtech
 php artisan migrate
+php artisan db:seed
 npm run dev
 php artisan serve
 ```
@@ -46,10 +47,16 @@ php artisan test
 
 ## Credenciais admin (ambiente local)
 
-Definidas no `.env`:
+Definidas no `.env` (necessárias para `php artisan db:seed`):
 
 - `ADMIN_EMAIL`
-- `ADMIN_PASSWORD`
+- `ADMIN_PASSWORD` (obrigatória; não existe password por defeito)
+
+## Deploy em produção
+
+- Mini PC N100 + Cloudflare Tunnel: `docs/DEPLOY-MINI-PC-CLOUDFLARE.md`
+- Dokploy / VPS: `docs/DEPLOYMENT.md`
+- Auditoria técnica: `docs/AUDIT-2026-12-26.md`
 
 ## Publicação em múltiplos remotos (GitHub/GitLab/Codeberg)
 

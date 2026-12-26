@@ -2,7 +2,7 @@
 
 @section('title', $service->meta_title ?: ($service->title.' | NBTech'))
 @section('meta_description', $service->meta_description ?: str($service->description)->limit(155))
-@section('schema_json_ld', json_encode($service->schemaData(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT))
+@section('schema_json_ld', json_encode($service->schemaData(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT))
 
 @section('content')
     @php($content = $service->pageContent())
@@ -16,7 +16,7 @@
                 <p class="max-w-3xl text-lg leading-8 text-[#4e576a] dark:text-[#e0e4eb]">{{ $content['lead'] }}</p>
 
                 <div class="flex flex-wrap items-center gap-4">
-                    <a href="{{ route('budget.index') }}" class="btn-primary" data-analytics-event="budget_request_clicked" data-analytics-context="service_detail" data-analytics-label="{{ $service->slug }}">Pedir orcamento</a>
+                    <a href="{{ route('budget.index') }}" class="btn-primary" data-analytics-event="budget_request_clicked" data-analytics-context="service_detail" data-analytics-label="{{ $service->slug }}">Pedir orçamento</a>
                     <a href="{{ route('contact.index') }}" class="btn-secondary" data-analytics-event="contact_clicked" data-analytics-context="service_detail" data-analytics-label="{{ $service->slug }}">Falar connosco</a>
                 </div>
             </div>
@@ -102,7 +102,7 @@
                 <div class="space-y-4">
                     <p class="text-sm leading-7 text-[#4e576a] dark:text-[#dce3ee]">Partilha o objetivo, o estado atual e a urgência do projeto. A NBTech ajuda-te a perceber prioridade, viabilidade e próximos passos com menos ruído e mais clareza.</p>
                     <div class="flex flex-wrap items-center gap-4">
-                        <a href="{{ route('budget.index') }}" class="btn-primary" data-analytics-event="budget_request_clicked" data-analytics-context="service_detail_final" data-analytics-label="{{ $service->slug }}">Pedir orcamento</a>
+                        <a href="{{ route('budget.index') }}" class="btn-primary" data-analytics-event="budget_request_clicked" data-analytics-context="service_detail_final" data-analytics-label="{{ $service->slug }}">Pedir orçamento</a>
                         <a href="{{ route('contact.index') }}" class="btn-secondary" data-analytics-event="contact_clicked" data-analytics-context="service_detail_final" data-analytics-label="{{ $service->slug }}">Falar connosco</a>
                     </div>
                 </div>

@@ -1,13 +1,13 @@
 @extends('layouts.app')
 
-@section('title', 'Pedir orcamento | NBTech')
+@section('title', 'Pedir orçamento | NBTech')
 @section('meta_description', 'Pede um orçamento à NBTech para websites, plataformas, apps e automação. Partilha o teu contexto e recebe próximos passos claros.')
 
 @section('content')
     <section class="container-fluid py-20">
         <div class="grid gap-12 lg:grid-cols-[0.88fr_1.12fr] lg:items-start">
             <div class="max-w-2xl space-y-5 pt-3" data-reveal>
-                <span class="chip-brand">Pedido de orcamento</span>
+                <span class="chip-brand">Pedido de orçamento</span>
                 <h1 class="font-display text-2xl leading-[1.02] sm:text-3xl md:text-4xl xl:text-[2.25rem]">Pede uma proposta com direção, não um orçamento vazio.</h1>
                 <p class="max-w-xl text-lg leading-8 text-[#4e576a] dark:text-[#e0e4eb]">Este formulário é para pedidos de website, aplicação, plataforma ou automação. Quanto mais contexto partilhares, mais útil será a resposta inicial da NBTech.</p>
 
@@ -56,10 +56,10 @@
                             <label class="mb-1 block text-sm font-medium" for="project_type">Tipo de projeto</label>
                             <select id="project_type" name="project_type" class="w-full rounded-xl border border-[#9ea9bc] bg-white px-4 py-2.5 text-sm dark:border-[#4e576a] dark:bg-[#212631]">
                                 <option value="website" @selected(old('project_type') === 'website')>Website</option>
-                                <option value="web-app" @selected(old('project_type') === 'web-app')>Aplicacao web</option>
+                                <option value="web-app" @selected(old('project_type') === 'web-app')>Aplicação web</option>
                                 <option value="mobile-app" @selected(old('project_type') === 'mobile-app')>Mobile app</option>
                                 <option value="platform" @selected(old('project_type') === 'platform')>Plataforma</option>
-                                <option value="automation" @selected(old('project_type') === 'automation')>Automacao</option>
+                                <option value="automation" @selected(old('project_type') === 'automation')>Automação</option>
                                 <option value="other" @selected(old('project_type') === 'other')>Outro</option>
                             </select>
                             @error('project_type')<p class="mt-1 text-xs text-rose-600">{{ $message }}</p>@enderror
@@ -67,7 +67,7 @@
                         <div>
                             <label class="mb-1 block text-sm font-medium" for="budget_range">Faixa de investimento</label>
                             <select id="budget_range" name="budget_range" class="w-full rounded-xl border border-[#9ea9bc] bg-white px-4 py-2.5 text-sm dark:border-[#4e576a] dark:bg-[#212631]">
-                                <option value="ate-1000" @selected(old('budget_range') === 'ate-1000')>Ate 1.000 EUR</option>
+                                <option value="ate-1000" @selected(old('budget_range') === 'ate-1000')>Até 1.000 EUR</option>
                                 <option value="1000-2500" @selected(old('budget_range') === '1000-2500')>1.000-2.500 EUR</option>
                                 <option value="2500-5000" @selected(old('budget_range') === '2500-5000')>2.500-5.000 EUR</option>
                                 <option value="5000-10000" @selected(old('budget_range') === '5000-10000')>5.000-10.000 EUR</option>
@@ -81,14 +81,14 @@
                                 <option value="urgente" @selected(old('timeline') === 'urgente')>Urgente</option>
                                 <option value="30-60-dias" @selected(old('timeline') === '30-60-dias')>30-60 dias</option>
                                 <option value="2-3-meses" @selected(old('timeline') === '2-3-meses')>2-3 meses</option>
-                                <option value="flexivel" @selected(old('timeline') === 'flexivel')>Flexivel</option>
+                                <option value="flexivel" @selected(old('timeline') === 'flexivel')>Flexível</option>
                             </select>
                             @error('timeline')<p class="mt-1 text-xs text-rose-600">{{ $message }}</p>@enderror
                         </div>
                     </div>
 
                     <div>
-                        <label class="mb-1 block text-sm font-medium" for="message">Descricao do objetivo</label>
+                        <label class="mb-1 block text-sm font-medium" for="message">Descrição do objetivo</label>
                         <textarea id="message" name="message" rows="7" required class="w-full rounded-xl border border-[#9ea9bc] bg-white px-4 py-2.5 text-sm dark:border-[#4e576a] dark:bg-[#212631]" placeholder="Explica o que precisas, o estado atual do projeto, o principal objetivo e qualquer contexto importante.">{{ old('message') }}</textarea>
                         @error('message')<p class="mt-1 text-xs text-rose-600">{{ $message }}</p>@enderror
                     </div>
@@ -97,7 +97,7 @@
                         Este formulário é para pedidos com intenção comercial. Se quiseres apenas colocar uma dúvida ou entrar em contacto geral, usa a página de contacto.
                     </div>
 
-                    <button class="btn-primary" type="submit" data-analytics-event="budget_submitted_attempt" data-analytics-context="budget_page" data-analytics-label="qualified">Pedir orcamento</button>
+                    <button class="btn-primary" type="submit" data-analytics-event="budget_submitted_attempt" data-analytics-context="budget_page" data-analytics-label="qualified">Pedir orçamento</button>
                 </form>
             </div>
         </div>

@@ -24,9 +24,9 @@ class TestimonialRepository
             ->when($status, fn ($query) => $query->where('status', $status))
             ->when($search, fn ($query) => $query->where(function ($searchQuery) use ($search): void {
                 $searchQuery
-                    ->where('name', 'like', "%{$search}%")
-                    ->orWhere('company', 'like', "%{$search}%")
-                    ->orWhere('quote', 'like', "%{$search}%");
+                    ->whereLike('name', "%{$search}%")
+                    ->orWhereLike('company', "%{$search}%")
+                    ->orWhereLike('quote', "%{$search}%");
             }))
             ->latest()
             ->paginate(12)

@@ -16,7 +16,7 @@ class ServiceRepository
     public function paginateForAdmin(?string $search = null): LengthAwarePaginator
     {
         return Service::query()
-            ->when($search, fn ($query) => $query->where('title', 'like', "%{$search}%"))
+            ->when($search, fn ($query) => $query->whereLike('title', "%{$search}%"))
             ->orderBy('order')
             ->paginate(12)
             ->withQueryString();

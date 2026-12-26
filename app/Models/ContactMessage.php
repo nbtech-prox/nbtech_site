@@ -12,15 +12,15 @@ class ContactMessage extends Model
 
     private const PROJECT_TYPE_LABELS = [
         'website' => 'Website',
-        'web-app' => 'Aplicacao web',
+        'web-app' => 'Aplicação web',
         'mobile-app' => 'Mobile app',
         'platform' => 'Plataforma',
-        'automation' => 'Automacao',
+        'automation' => 'Automação',
         'other' => 'Outro',
     ];
 
     private const BUDGET_RANGE_LABELS = [
-        'ate-1000' => 'Ate 1.000 EUR',
+        'ate-1000' => 'Até 1.000 EUR',
         '1000-2500' => '1.000-2.500 EUR',
         '2500-5000' => '2.500-5.000 EUR',
         '5000-10000' => '5.000-10.000 EUR',
@@ -31,7 +31,7 @@ class ContactMessage extends Model
         'urgente' => 'Urgente',
         '30-60-dias' => '30-60 dias',
         '2-3-meses' => '2-3 meses',
-        'flexivel' => 'Flexivel',
+        'flexivel' => 'Flexível',
     ];
 
     public $timestamps = false;

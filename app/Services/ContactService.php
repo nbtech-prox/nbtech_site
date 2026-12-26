@@ -24,7 +24,7 @@ class ContactService
             'type' => ContactMessageTypes::CONTACT,
         ]);
 
-        $this->sendNotification(fn () => Mail::to(config('mail.recipients.contact'))->send(new NewContactMessageMail($message)));
+        $this->sendNotification(fn () => Mail::to(config('mail.recipients.contact'))->queue(new NewContactMessageMail($message)));
 
         return $message;
     }
@@ -39,7 +39,7 @@ class ContactService
             'type' => ContactMessageTypes::BUDGET,
         ]);
 
-        $this->sendNotification(fn () => Mail::to(config('mail.recipients.budget'))->send(new NewBudgetRequestMail($message)));
+        $this->sendNotification(fn () => Mail::to(config('mail.recipients.budget'))->queue(new NewBudgetRequestMail($message)));
 
         return $message;
     }

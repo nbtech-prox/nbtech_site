@@ -61,15 +61,19 @@ class ServiceController extends Controller
         $this->authorize('update', $service);
 
         $payload = $request->validated();
+        $oldImageUrl = $service->image_url;
 
         if ($request->boolean('remove_image')) {
-            $this->deleteManagedImage($service->image_url);
+            $this->deleteManagedImage($oldImageUrl);
             $payload['image_url'] = null;
+            $oldImageUrl = null;
         }
 
         if ($request->hasFile('image_file')) {
-            $this->deleteManagedImage($service->image_url);
+            $this->deleteManagedImage($oldImageUrl);
             $payload['image_url'] = $this->storeServiceImage($request->file('image_file'));
+        } elseif (($payload['image_url'] ?? null) !== $service->image_url) {
+            $this->deleteManagedImage($oldImageUrl);
         }
 
         $services->update($service, ServiceData::fromArray($payload)->toArray());
@@ -101,12 +105,18 @@ class ServiceController extends Controller
             return;
         }
 
-        $path = parse_url($url, PHP_URL_PATH) ?: $url;
+        $path = ltrim((string) (parse_url($url, PHP_URL_PATH) ?: $url), '/');
 
-        if (! is_string($path) || ! str_starts_with($path, '/storage/services/')) {
+        if (! str_starts_with($path, 'storage/services/')) {
             return;
         }
 
-        Storage::disk('public')->delete(ltrim(str_replace('/storage/', '', $path), '/'));
+        $relativePath = substr($path, strlen('storage/'));
+
+        if ($relativePath === '' || str_contains($relativePath, '..')) {
+            return;
+        }
+
+        Storage::disk('public')->delete($relativePath);
     }
 }

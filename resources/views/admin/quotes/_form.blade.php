@@ -12,22 +12,14 @@
 @endif
 
 <div x-data="quoteItemsForm({ items: @js(old('items', $defaultItems)), taxRate: @js((float) old('tax_rate', $quote?->tax_rate ?? 23)), documentType: @js(old('document_type', $quote?->document_type ?? 'proforma')), issueDate: @js(old('issue_date', $quote?->issue_date?->format('d/m/Y') ?? now()->format('d/m/Y'))), dueDate: @js(old('due_date', $quote?->due_date?->format('d/m/Y'))) })">
-<div class="grid gap-4 md:grid-cols-3">
+@if ($quote)
+    <p class="mb-4 text-xs font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">Estado atual: {{ $statuses[$quote->status] ?? ucfirst($quote->status) }}</p>
+@endif
+<div class="grid gap-4 md:grid-cols-2">
     <div>
         <label class="mb-1 block text-sm font-medium" for="title">Título</label>
         <input id="title" name="title" required value="{{ old('title', $quote?->title) }}" @class(['w-full rounded-xl border bg-white px-4 py-2.5 text-sm dark:bg-slate-900', 'border-slate-300 dark:border-slate-700' => !$errors->has('title'), 'border-rose-400 ring-2 ring-rose-200 dark:border-rose-500 dark:ring-rose-900/40' => $errors->has('title')]) aria-invalid="{{ $errors->has('title') ? 'true' : 'false' }}">
         @error('title')
-            <p class="mt-1 text-xs text-rose-600 dark:text-rose-400">{{ $message }}</p>
-        @enderror
-    </div>
-    <div>
-        <label class="mb-1 block text-sm font-medium" for="status">Estado</label>
-        <select id="status" name="status" @class(['w-full rounded-xl border bg-white px-4 py-2.5 text-sm dark:bg-slate-900', 'border-slate-300 dark:border-slate-700' => !$errors->has('status'), 'border-rose-400 ring-2 ring-rose-200 dark:border-rose-500 dark:ring-rose-900/40' => $errors->has('status')]) aria-invalid="{{ $errors->has('status') ? 'true' : 'false' }}">
-            @foreach ($statuses as $statusKey => $statusLabel)
-                <option value="{{ $statusKey }}" @selected(old('status', $quote?->status ?? 'draft') === $statusKey)>{{ $statusLabel }}</option>
-            @endforeach
-        </select>
-        @error('status')
             <p class="mt-1 text-xs text-rose-600 dark:text-rose-400">{{ $message }}</p>
         @enderror
     </div>
@@ -200,96 +192,3 @@
         <p class="mt-1 text-xs text-rose-600 dark:text-rose-400">{{ $message }}</p>
     @enderror
 </div>
-
-@push('scripts')
-<script>
-function quoteItemsForm({ items, taxRate, documentType, issueDate, dueDate }) {
-    return {
-        items: Array.isArray(items) && items.length ? items : [{ description: '', quantity: '1.00', unit_price: '0.00' }],
-        taxRate: Number(taxRate) || 0,
-        documentType: documentType || 'proforma',
-        issueDate: issueDate || '',
-        dueDate: dueDate || '',
-        issueDateIso: '',
-        dueDateIso: '',
-        init() {
-            this.issueDateIso = this.toIso(this.issueDate);
-            this.dueDateIso = this.toIso(this.dueDate);
-        },
-        addItem() {
-            this.items.push({ description: '', quantity: '1.00', unit_price: '0.00' });
-        },
-        removeItem(index) {
-            if (this.items.length === 1) {
-                return;
-            }
-            this.items.splice(index, 1);
-        },
-        get subtotal() {
-            return this.items.reduce((sum, item) => sum + (Number(item.quantity || 0) * Number(item.unit_price || 0)), 0);
-        },
-        get taxTotal() {
-            return this.subtotal * (this.taxRate / 100);
-        },
-        get total() {
-            return this.subtotal + this.taxTotal;
-        },
-        formatCurrency(value) {
-            return new Intl.NumberFormat('pt-PT', { style: 'currency', currency: 'EUR' }).format(value || 0);
-        },
-        openPicker(type) {
-            const refName = type === 'issue' ? 'issuePicker' : 'duePicker';
-            const picker = this.$refs[refName];
-
-            if (!picker) {
-                return;
-            }
-
-            if (typeof picker.showPicker === 'function') {
-                picker.showPicker();
-                return;
-            }
-
-            picker.focus();
-            picker.click();
-        },
-        syncDisplayDate(type) {
-            if (type === 'issue') {
-                this.issueDate = this.fromIso(this.issueDateIso);
-                return;
-            }
-
-            this.dueDate = this.fromIso(this.dueDateIso);
-        },
-        normalizeDisplayDate(type) {
-            if (type === 'issue') {
-                this.issueDateIso = this.toIso(this.issueDate);
-                this.issueDate = this.fromIso(this.issueDateIso) || this.issueDate;
-                return;
-            }
-
-            this.dueDateIso = this.toIso(this.dueDate);
-            this.dueDate = this.fromIso(this.dueDateIso) || this.dueDate;
-        },
-        toIso(value) {
-            const match = String(value || '').trim().match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
-
-            if (!match) {
-                return '';
-            }
-
-            return `${match[3]}-${match[2]}-${match[1]}`;
-        },
-        fromIso(value) {
-            const match = String(value || '').trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
-
-            if (!match) {
-                return '';
-            }
-
-            return `${match[3]}/${match[2]}/${match[1]}`;
-        }
-    }
-}
-</script>
-@endpush

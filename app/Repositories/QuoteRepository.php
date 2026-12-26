@@ -13,9 +13,9 @@ class QuoteRepository
             ->when($status, fn ($query) => $query->where('status', $status))
             ->when($search, fn ($query) => $query->where(function ($searchQuery) use ($search): void {
                 $searchQuery
-                    ->where('number', 'like', "%{$search}%")
-                    ->orWhere('title', 'like', "%{$search}%")
-                    ->orWhere('client_name', 'like', "%{$search}%");
+                    ->whereLike('number', "%{$search}%")
+                    ->orWhereLike('title', "%{$search}%")
+                    ->orWhereLike('client_name', "%{$search}%");
             }))
             ->latest('issue_date')
             ->paginate(12)

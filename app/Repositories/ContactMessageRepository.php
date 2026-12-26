@@ -17,9 +17,9 @@ class ContactMessageRepository
         return ContactMessage::query()
             ->when($type, fn ($query) => $query->where('type', $type))
             ->when($search, fn ($query) => $query->where(function ($inner) use ($search): void {
-                $inner->where('name', 'like', "%{$search}%")
-                    ->orWhere('email', 'like', "%{$search}%")
-                    ->orWhere('company', 'like', "%{$search}%");
+                $inner->whereLike('name', "%{$search}%")
+                    ->orWhereLike('email', "%{$search}%")
+                    ->orWhereLike('company', "%{$search}%");
             }))
             ->latest('created_at')
             ->paginate(20)

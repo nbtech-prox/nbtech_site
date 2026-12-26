@@ -1,23 +1,7 @@
 @php
     $service = $service ?? null;
 
-    $normalizeMediaUrl = static function (?string $url): ?string {
-        if (! $url) {
-            return null;
-        }
-
-        $host = parse_url($url, PHP_URL_HOST);
-        $path = parse_url($url, PHP_URL_PATH);
-
-        if (in_array($host, ['localhost', '127.0.0.1'], true) && $path) {
-            return $path;
-        }
-
-        return $url;
-    };
-
-    $currentImage = $normalizeMediaUrl($service?->image_url);
-    $currentImage = $currentImage ?? null;
+    $currentImage = \App\Support\MediaUrl::normalize($service?->image_url);
 @endphp
 
 @if ($errors->any())
@@ -33,29 +17,29 @@
 
 <div class="grid gap-4 md:grid-cols-2">
     <div>
-        <label class="mb-1 block text-sm font-medium">Título</label>
-        <input name="title" required value="{{ old('title', $service?->title) }}" @class(['w-full rounded-xl border bg-white px-4 py-2.5 text-sm dark:bg-slate-900', 'border-slate-300 dark:border-slate-700' => !$errors->has('title'), 'border-rose-400 ring-2 ring-rose-200 dark:border-rose-500 dark:ring-rose-900/40' => $errors->has('title')]) aria-invalid="{{ $errors->has('title') ? 'true' : 'false' }}">
+        <label class="mb-1 block text-sm font-medium" for="title">Título</label>
+        <input id="title" name="title" required value="{{ old('title', $service?->title) }}" @class(['w-full rounded-xl border bg-white px-4 py-2.5 text-sm dark:bg-slate-900', 'border-slate-300 dark:border-slate-700' => !$errors->has('title'), 'border-rose-400 ring-2 ring-rose-200 dark:border-rose-500 dark:ring-rose-900/40' => $errors->has('title')]) aria-invalid="{{ $errors->has('title') ? 'true' : 'false' }}">
         @error('title')
             <p class="mt-1 text-xs text-rose-600 dark:text-rose-400">{{ $message }}</p>
         @enderror
     </div>
     <div>
-        <label class="mb-1 block text-sm font-medium">Ícone</label>
-        <input name="icon" value="{{ old('icon', $service?->icon) }}" @class(['w-full rounded-xl border bg-white px-4 py-2.5 text-sm dark:bg-slate-900', 'border-slate-300 dark:border-slate-700' => !$errors->has('icon'), 'border-rose-400 ring-2 ring-rose-200 dark:border-rose-500 dark:ring-rose-900/40' => $errors->has('icon')]) aria-invalid="{{ $errors->has('icon') ? 'true' : 'false' }}">
+        <label class="mb-1 block text-sm font-medium" for="icon">Ícone</label>
+        <input id="icon" name="icon" value="{{ old('icon', $service?->icon) }}" @class(['w-full rounded-xl border bg-white px-4 py-2.5 text-sm dark:bg-slate-900', 'border-slate-300 dark:border-slate-700' => !$errors->has('icon'), 'border-rose-400 ring-2 ring-rose-200 dark:border-rose-500 dark:ring-rose-900/40' => $errors->has('icon')]) aria-invalid="{{ $errors->has('icon') ? 'true' : 'false' }}">
         @error('icon')
             <p class="mt-1 text-xs text-rose-600 dark:text-rose-400">{{ $message }}</p>
         @enderror
     </div>
     <div>
-        <label class="mb-1 block text-sm font-medium">Slug</label>
-        <input name="slug" value="{{ old('slug', $service?->slug) }}" placeholder="consultoria-tecnica" @class(['w-full rounded-xl border bg-white px-4 py-2.5 text-sm dark:bg-slate-900', 'border-slate-300 dark:border-slate-700' => !$errors->has('slug'), 'border-rose-400 ring-2 ring-rose-200 dark:border-rose-500 dark:ring-rose-900/40' => $errors->has('slug')]) aria-invalid="{{ $errors->has('slug') ? 'true' : 'false' }}">
+        <label class="mb-1 block text-sm font-medium" for="slug">Slug</label>
+        <input id="slug" name="slug" value="{{ old('slug', $service?->slug) }}" placeholder="consultoria-tecnica" @class(['w-full rounded-xl border bg-white px-4 py-2.5 text-sm dark:bg-slate-900', 'border-slate-300 dark:border-slate-700' => !$errors->has('slug'), 'border-rose-400 ring-2 ring-rose-200 dark:border-rose-500 dark:ring-rose-900/40' => $errors->has('slug')]) aria-invalid="{{ $errors->has('slug') ? 'true' : 'false' }}">
         @error('slug')
             <p class="mt-1 text-xs text-rose-600 dark:text-rose-400">{{ $message }}</p>
         @enderror
     </div>
     <div class="md:col-span-2">
-        <label class="mb-1 block text-sm font-medium">URL da imagem do card</label>
-        <input name="image_url" value="{{ old('image_url', $service?->image_url) }}" placeholder="https://..." @class(['w-full rounded-xl border bg-white px-4 py-2.5 text-sm dark:bg-slate-900', 'border-slate-300 dark:border-slate-700' => !$errors->has('image_url'), 'border-rose-400 ring-2 ring-rose-200 dark:border-rose-500 dark:ring-rose-900/40' => $errors->has('image_url')]) aria-invalid="{{ $errors->has('image_url') ? 'true' : 'false' }}">
+        <label class="mb-1 block text-sm font-medium" for="image_url">URL da imagem do card</label>
+        <input id="image_url" name="image_url" value="{{ old('image_url', $service?->image_url) }}" placeholder="https://..." @class(['w-full rounded-xl border bg-white px-4 py-2.5 text-sm dark:bg-slate-900', 'border-slate-300 dark:border-slate-700' => !$errors->has('image_url'), 'border-rose-400 ring-2 ring-rose-200 dark:border-rose-500 dark:ring-rose-900/40' => $errors->has('image_url')]) aria-invalid="{{ $errors->has('image_url') ? 'true' : 'false' }}">
         @error('image_url')
             <p class="mt-1 text-xs text-rose-600 dark:text-rose-400">{{ $message }}</p>
         @enderror
@@ -85,30 +69,30 @@
     </div>
 </div>
 <div class="mt-4">
-    <label class="mb-1 block text-sm font-medium">Descrição</label>
-    <textarea name="description" rows="4" required @class(['w-full rounded-xl border bg-white px-4 py-2.5 text-sm dark:bg-slate-900', 'border-slate-300 dark:border-slate-700' => !$errors->has('description'), 'border-rose-400 ring-2 ring-rose-200 dark:border-rose-500 dark:ring-rose-900/40' => $errors->has('description')]) aria-invalid="{{ $errors->has('description') ? 'true' : 'false' }}">{{ old('description', $service?->description) }}</textarea>
+    <label class="mb-1 block text-sm font-medium" for="description">Descrição</label>
+    <textarea id="description" name="description" rows="4" required @class(['w-full rounded-xl border bg-white px-4 py-2.5 text-sm dark:bg-slate-900', 'border-slate-300 dark:border-slate-700' => !$errors->has('description'), 'border-rose-400 ring-2 ring-rose-200 dark:border-rose-500 dark:ring-rose-900/40' => $errors->has('description')]) aria-invalid="{{ $errors->has('description') ? 'true' : 'false' }}">{{ old('description', $service?->description) }}</textarea>
     @error('description')
         <p class="mt-1 text-xs text-rose-600 dark:text-rose-400">{{ $message }}</p>
     @enderror
 </div>
 <div class="mt-4 grid gap-4 md:grid-cols-2">
     <div>
-        <label class="mb-1 block text-sm font-medium">Meta title</label>
-        <input name="meta_title" value="{{ old('meta_title', $service?->meta_title) }}" @class(['w-full rounded-xl border bg-white px-4 py-2.5 text-sm dark:bg-slate-900', 'border-slate-300 dark:border-slate-700' => !$errors->has('meta_title'), 'border-rose-400 ring-2 ring-rose-200 dark:border-rose-500 dark:ring-rose-900/40' => $errors->has('meta_title')]) aria-invalid="{{ $errors->has('meta_title') ? 'true' : 'false' }}">
+        <label class="mb-1 block text-sm font-medium" for="meta_title">Meta title</label>
+        <input id="meta_title" name="meta_title" value="{{ old('meta_title', $service?->meta_title) }}" @class(['w-full rounded-xl border bg-white px-4 py-2.5 text-sm dark:bg-slate-900', 'border-slate-300 dark:border-slate-700' => !$errors->has('meta_title'), 'border-rose-400 ring-2 ring-rose-200 dark:border-rose-500 dark:ring-rose-900/40' => $errors->has('meta_title')]) aria-invalid="{{ $errors->has('meta_title') ? 'true' : 'false' }}">
         @error('meta_title')
             <p class="mt-1 text-xs text-rose-600 dark:text-rose-400">{{ $message }}</p>
         @enderror
     </div>
     <div>
-        <label class="mb-1 block text-sm font-medium">Meta description</label>
-        <textarea name="meta_description" rows="4" @class(['w-full rounded-xl border bg-white px-4 py-2.5 text-sm dark:bg-slate-900', 'border-slate-300 dark:border-slate-700' => !$errors->has('meta_description'), 'border-rose-400 ring-2 ring-rose-200 dark:border-rose-500 dark:ring-rose-900/40' => $errors->has('meta_description')]) aria-invalid="{{ $errors->has('meta_description') ? 'true' : 'false' }}">{{ old('meta_description', $service?->meta_description) }}</textarea>
+        <label class="mb-1 block text-sm font-medium" for="meta_description">Meta description</label>
+        <textarea id="meta_description" name="meta_description" rows="4" @class(['w-full rounded-xl border bg-white px-4 py-2.5 text-sm dark:bg-slate-900', 'border-slate-300 dark:border-slate-700' => !$errors->has('meta_description'), 'border-rose-400 ring-2 ring-rose-200 dark:border-rose-500 dark:ring-rose-900/40' => $errors->has('meta_description')]) aria-invalid="{{ $errors->has('meta_description') ? 'true' : 'false' }}">{{ old('meta_description', $service?->meta_description) }}</textarea>
         @error('meta_description')
             <p class="mt-1 text-xs text-rose-600 dark:text-rose-400">{{ $message }}</p>
         @enderror
     </div>
 </div>
 <div class="mt-4">
-    <label class="mb-1 block text-sm font-medium">Ordem</label>
+    <label class="mb-1 block text-sm font-medium" for="service-order">Ordem</label>
     <div class="number-stepper">
         <input id="service-order" type="number" min="0" name="order" value="{{ old('order', $service?->order ?? 0) }}" @class(['w-full rounded-xl border bg-white px-4 py-2.5 text-sm dark:bg-slate-900', 'border-slate-300 dark:border-slate-700' => !$errors->has('order'), 'border-rose-400 ring-2 ring-rose-200 dark:border-rose-500 dark:ring-rose-900/40' => $errors->has('order')]) aria-invalid="{{ $errors->has('order') ? 'true' : 'false' }}">
         @error('order')
