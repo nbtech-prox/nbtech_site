@@ -6,7 +6,18 @@ if [ -z "${APP_KEY:-}" ]; then
     exit 1
 fi
 
+mkdir -p \
+    storage/fonts \
+    storage/app/public \
+    storage/app/private \
+    storage/framework/cache/data \
+    storage/framework/sessions \
+    storage/framework/testing \
+    storage/framework/views \
+    storage/logs
+
 chown -R www-data:www-data storage bootstrap/cache 2>/dev/null || true
+chmod -R 775 storage bootstrap/cache 2>/dev/null || true
 
 php artisan storage:link --force >/dev/null 2>&1 || true
 
@@ -14,6 +25,7 @@ php artisan storage:link --force >/dev/null 2>&1 || true
 php artisan optimize
 
 chown -R www-data:www-data storage bootstrap/cache 2>/dev/null || true
+chmod -R 775 storage bootstrap/cache 2>/dev/null || true
 
 if [ "${RUN_MIGRATIONS:-true}" = "true" ]; then
     php artisan migrate --force

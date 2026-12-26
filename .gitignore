@@ -19,6 +19,7 @@
 /public/hot
 /public/storage
 /storage/fonts/*
+!/storage/fonts/.gitignore
 /storage/debugbar
 /storage/logs/*.log
 /storage/framework/cache/data/*
