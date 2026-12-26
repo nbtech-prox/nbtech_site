@@ -15,7 +15,7 @@ class PublicTestimonialSubmissionTest extends TestCase
     public function test_public_testimonial_is_created_as_pending_and_notifies_admin(): void
     {
         Mail::fake();
-        config(['mail.recipients.testimonial' => 'info@nbtech.pt']);
+        config(['mail.recipients.testimonial' => 'contacto@nbtech.pt']);
 
         $response = $this->post(route('testimonials.store'), [
             'name' => 'Joana Silva',
@@ -32,7 +32,7 @@ class PublicTestimonialSubmissionTest extends TestCase
         $this->assertSame('pending', $testimonial->status);
 
         Mail::assertQueued(NewTestimonialMail::class, function (NewTestimonialMail $mail) use ($testimonial): bool {
-            return $mail->hasTo('info@nbtech.pt')
+            return $mail->hasTo('contacto@nbtech.pt')
                 && $mail->testimonial->id === $testimonial->id;
         });
     }

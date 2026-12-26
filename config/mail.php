@@ -111,14 +111,14 @@ return [
     */
 
     'from' => [
-        'address' => env('MAIL_FROM_ADDRESS', 'hello@example.com'),
-        'name' => env('MAIL_FROM_NAME', 'Example'),
+        'address' => env('MAIL_FROM_ADDRESS', 'noreply@nbtech.pt'),
+        'name' => env('MAIL_FROM_NAME', 'NBTech'),
     ],
 
     'recipients' => [
-        'contact' => env('CONTACT_RECIPIENT_EMAIL', 'info@nbtech.pt'),
+        'contact' => env('CONTACT_RECIPIENT_EMAIL', 'contacto@nbtech.pt'),
         'budget' => env('BUDGET_RECIPIENT_EMAIL', 'orcamento@nbtech.pt'),
-        'testimonial' => env('TESTIMONIAL_RECIPIENT_EMAIL', env('CONTACT_RECIPIENT_EMAIL', 'info@nbtech.pt')),
+        'testimonial' => env('TESTIMONIAL_RECIPIENT_EMAIL', env('CONTACT_RECIPIENT_EMAIL', 'contacto@nbtech.pt')),
     ],
 
 ];

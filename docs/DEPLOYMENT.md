@@ -38,20 +38,20 @@ Notas do runtime:
 | `REDIS_HOST` | `127.0.0.1` | Host Redis |
 | `REDIS_PASSWORD` | — | Password Redis |
 | `MAIL_MAILER` | `smtp` | Mail driver (smtp/mailgun/ses) |
-| `MAIL_HOST` | `smtp.hostinger.com` | SMTP host |
+| `MAIL_HOST` | `mx.polpomail.com` | SMTP host |
 | `MAIL_PORT` | `465` | SMTP port |
 | `MAIL_USERNAME` | `geral@nbtech.pt` | SMTP user |
 | `MAIL_PASSWORD` | — | SMTP password |
 | `MAIL_SCHEME` | `smtps` | SMTP scheme (porta 465) ou `smtp` (porta 587); Laravel 13 não usa `MAIL_ENCRYPTION` |
 | `MAIL_FROM_ADDRESS` | `geral@nbtech.pt` | From address |
 | `MAIL_FROM_NAME` | `NBTech` | From name |
-| `CONTACT_RECIPIENT_EMAIL` | `info@nbtech.pt` | Notificações contacto |
+| `CONTACT_RECIPIENT_EMAIL` | `contacto@nbtech.pt` | Notificações contacto |
 | `BUDGET_RECIPIENT_EMAIL` | `orcamento@nbtech.pt` | Notificações orçamento |
 | `ADMIN_EMAIL` | `admin@nbtech.pt` | Email admin |
 | `ADMIN_PASSWORD` | — | Password admin (obrigatória para `db:seed`; não existe fallback) |
 | `SESSION_SECURE_COOKIE` | `true` | Cookies apenas em HTTPS |
 | `TRUSTED_PROXIES` | `*` (ou IPs do proxy) | Proxies confiáveis (Dokploy/Traefik/Cloudflare) |
-| `TESTIMONIAL_RECIPIENT_EMAIL` | `info@nbtech.pt` | Notificações de testemunhos pendentes |
+| `TESTIMONIAL_RECIPIENT_EMAIL` | `contacto@nbtech.pt` | Notificações de testemunhos pendentes |
 | `INVOICE_COMPANY_*` | — | Dados faturação |
 
 > Para o mini PC N100 + Cloudflare Tunnel, ver também `docs/DEPLOY-MINI-PC-CLOUDFLARE.md`.
