@@ -72,7 +72,8 @@ class AdminQuoteEmailTest extends TestCase
                 && $mail->mailer === 'geral'
                 && $mail->quote->is($quote)
                 && $mail->documentType === 'Orçamento'
-                && count($mail->attachments()) === 1;
+                && count($mail->attachments()) === 1
+                && str_starts_with(base64_decode($mail->pdfContentBase64), '%PDF');
         });
     }
 

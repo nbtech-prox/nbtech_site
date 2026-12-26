@@ -21,7 +21,7 @@ class SendQuoteDocument
                 documentType: $document->documentType,
                 documentNumber: $document->documentNumber,
                 filename: $document->filename,
-                pdfContent: $document->content,
+                pdfContentBase64: base64_encode($document->content),
             ));
     }
 }

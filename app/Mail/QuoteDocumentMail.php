@@ -21,7 +21,7 @@ class QuoteDocumentMail extends Mailable implements ShouldQueue
         public readonly string $documentType,
         public readonly string $documentNumber,
         public readonly string $filename,
-        public readonly string $pdfContent,
+        public readonly string $pdfContentBase64,
     ) {}
 
     public function envelope(): Envelope
@@ -44,7 +44,7 @@ class QuoteDocumentMail extends Mailable implements ShouldQueue
     public function attachments(): array
     {
         return [
-            Attachment::fromData(fn (): string => $this->pdfContent, $this->filename)
+            Attachment::fromData(fn (): string => base64_decode($this->pdfContentBase64), $this->filename)
                 ->withMime('application/pdf'),
         ];
     }
