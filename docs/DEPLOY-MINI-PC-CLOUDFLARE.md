@@ -88,7 +88,7 @@ MAIL_FROM_NAME=NBTech
 CONTACT_RECIPIENT_EMAIL=contacto@nbtech.pt
 BUDGET_RECIPIENT_EMAIL=orcamento@nbtech.pt
 TESTIMONIAL_RECIPIENT_EMAIL=contacto@nbtech.pt
-INVOICE_COMPANY_EMAIL="contacto@nbtech.pt"
+INVOICE_COMPANY_EMAIL="geral@nbtech.pt"
 ```
 
 - Host confirmado pelo DNS (`MX nbtech.pt` → `mx.polpomail.com`); a porta 465 usa TLS

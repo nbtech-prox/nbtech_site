@@ -44,7 +44,7 @@
 - Documentação: `.env.example`, `README.md`, `AGENTS.md`, `docs/DEPLOYMENT.md`,
   `docs/DEPLOY-MINI-PC-CLOUDFLARE.md`, `deploy/.env.production.example`.
 - Email: **SMTP Polopmail** (`mx.polpomail.com:465`, `MAIL_SCHEME=smtps`) com remetente `contacto@nbtech.pt`,
-  destinatários `contacto@nbtech.pt` / `orcamento@nbtech.pt` / `contacto@nbtech.pt`.
+  destinatários `contacto@nbtech.pt` / `orcamento@nbtech.pt` / `contacto@nbtech.pt`; email fiscal dos PDFs `geral@nbtech.pt`.
   **Nunca usar Brevo neste projeto** — o Brevo é pago e é exclusivo do `nbtechgest`
   (`encomendas@nbtech.pt`). Falta apenas a password/app password da caixa no `.env` da N100.
 
