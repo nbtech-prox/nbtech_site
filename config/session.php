@@ -214,4 +214,16 @@ return [
 
     'partitioned' => env('SESSION_PARTITIONED_COOKIE', false),
 
+    /*
+    |--------------------------------------------------------------------------
+    | Session Serialization
+    |--------------------------------------------------------------------------
+    |
+    | JSON serialization prevents PHP object deserialization gadget chains.
+    | Sessions that need to store PHP objects must use "php" instead.
+    |
+    */
+
+    'serialization' => 'json',
+
 ];

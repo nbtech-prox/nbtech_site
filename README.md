@@ -1,10 +1,10 @@
 # NBTech Website & Admin
 
-Site institucional + painel admin da NBTech, construído com Laravel 12 e Vite.
+Site institucional + painel admin da NBTech, construído com Laravel 13 e Vite.
 
 ## Stack
 
-- Laravel 12 (PHP 8.4+)
+- Laravel 13 (PHP 8.4+, imagem Docker PHP 8.5)
 - Blade + Tailwind CSS + Vite
 - PostgreSQL
 - DomPDF para documentos (orçamentos, proforma, fatura/recibo)

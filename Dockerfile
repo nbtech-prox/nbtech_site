@@ -4,7 +4,7 @@
 # ============================================================
 
 # ---- Stage 1: PHP dependencies ----
-FROM php:8.4-fpm-alpine AS vendor
+FROM php:8.5-fpm-alpine AS vendor
 
 RUN apk add --no-cache \
     postgresql-dev \
@@ -26,7 +26,7 @@ RUN composer install \
     --no-scripts
 
 # ---- Stage 2: Node build ----
-FROM node:22-alpine AS node
+FROM node:24-alpine AS node
 
 WORKDIR /app
 
@@ -38,7 +38,7 @@ COPY resources/ ./resources/
 RUN npm run build
 
 # ---- Stage 3: Runtime ----
-FROM php:8.4-fpm-alpine AS runtime
+FROM php:8.5-fpm-alpine AS runtime
 
 RUN apk add --no-cache \
     postgresql-dev \

@@ -2,7 +2,7 @@
 Guide for coding agents working in this repository.
 
 ## Repo Snapshot
-- Laravel 12 + PHP 8.4+
+- Laravel 13 + PHP 8.4+ (imagem Docker PHP 8.5)
 - Blade + Tailwind CSS v4 + Alpine.js + Vite
 - PHPUnit 11 via `php artisan test` / `./vendor/bin/phpunit`
 - Formatting via Laravel Pint

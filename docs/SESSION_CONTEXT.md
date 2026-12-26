@@ -9,13 +9,14 @@
 4. Opcional: indicar prioridade (PDF, admin, frontend, deploy, testes)
 
 ## Estado atual resumido
-- Projeto Laravel 12 (PHP 8.4+) com painel admin funcional e website público ativo.
+- Projeto Laravel 13 (PHP 8.4+; imagem Docker PHP 8.5) com painel admin funcional e website público ativo.
 - PostgreSQL, Blade + Tailwind CSS v4 + Alpine.js + Vite, DomPDF, Fortify, Spatie Permission/MediaLibrary.
 - Módulo de orçamentos/faturação (`draft`/`emitted`/`paid`/`cancelled`, numeração transacional em `document_sequences`, soft deletes, transições explícitas) e testemunhos com moderação (`pending`/`approved`).
 - Auditoria completa concluída em 2026-12-26 (ver `docs/AUDIT-2026-12-26.md`).
-- Deploy preparado para mini PC N100 + Cloudflare Tunnel (`docs/DEPLOY-MINI-PC-CLOUDFLARE.md`, `deploy/docker-compose.yml`).
+- Deploy preparado para mini PC N100 + Cloudflare Tunnel (`docs/DEPLOY-MINI-PC-CLOUDFLARE.md`, `docker-compose.yml` na raiz).
 
 ## Itens concluídos em 2026-12-26
+- Stack atualizada em 2026-12-26: Laravel 13.49, PHP 8.5 (imagem Docker), Node 24, Vite 8, Tailwind 4.3, Alpine 3.17, PostgreSQL 18, PHPUnit 13.
 - Docker: `.dockerignore`, `docker/entrypoint.sh` (config cache em runtime, `storage:link`, migrações),
   `docker/php.ini` (uploads 10M/40M, opcache), extensões `exif`/`gd`, correção do `COPY` do Vite no stage node,
   HEALTHCHECK e rebuild validado localmente.
