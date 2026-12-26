@@ -121,7 +121,7 @@ tail -20 /home/nbtech/nbtech/deploy.log
 
 ## Backups
 
-Script em `/home/nbtech/nbtech/backup.sh` (copia do `deploy/backup.sh`), com destino
+Script em `/home/nbtech/nbtech/deploy/backup.sh`, com destino
 `/home/nbtech/nbtech-backups` (fora de `/mnt/salonos-backups`, que pertence ao
 utilizador `root` e é usado pelos backups do salonos/nbtechgest).
 
@@ -133,7 +133,7 @@ utilizador `root` e é usado pelos backups do salonos/nbtechgest).
 - Agendar no crontab (exemplo diário às 03:35):
 
 ```cron
-35 3 * * * /home/nbtech/nbtech/backup.sh >/dev/null 2>&1
+35 3 * * * /home/nbtech/nbtech/deploy/backup.sh >/dev/null 2>&1
 ```
 
 - Restauro de exemplo:
