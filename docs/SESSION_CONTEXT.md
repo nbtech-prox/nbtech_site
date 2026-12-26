@@ -43,10 +43,11 @@
   password reset, seeder, pesquisa case-insensitive e validação PT.
 - Documentação: `.env.example`, `README.md`, `AGENTS.md`, `docs/DEPLOYMENT.md`,
   `docs/DEPLOY-MINI-PC-CLOUDFLARE.md`, `deploy/.env.production.example`.
-- Email: **SMTP Polopmail** (`mx.polpomail.com:465`, `MAIL_SCHEME=smtps`) com remetente `contacto@nbtech.pt`,
-  destinatários `contacto@nbtech.pt` / `orcamento@nbtech.pt` / `contacto@nbtech.pt`; email fiscal dos PDFs `geral@nbtech.pt`.
+- Email: **SMTP Polopmail** (`mx.polpomail.com:465`, `MAIL_SCHEME=smtps`) com 3 mailers:
+  `smtp` (contacto@ — contacto/testemunhos), `orcamento` (orcamento@ — pedidos de orçamento)
+  e `geral` (geral@ — envio de PDFs por email no admin). Email fiscal dos PDFs: `geral@nbtech.pt`.
   **Nunca usar Brevo neste projeto** — o Brevo é pago e é exclusivo do `nbtechgest`
-  (`encomendas@nbtech.pt`). Falta apenas a password/app password da caixa no `.env` da N100.
+  (`encomendas@nbtech.pt`). Falta preencher as passwords/app passwords das caixas no `.env` da N100.
 
 ## Como correr os testes localmente
 O `phpunit.xml` usa PostgreSQL (`nbtech_test`, user `postgres`, password vazio).

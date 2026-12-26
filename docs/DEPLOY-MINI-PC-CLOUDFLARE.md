@@ -74,7 +74,24 @@ Caixas existentes em `nbtech.pt` (Polopmail): `contacto@nbtech.pt`,
 `geral@nbtech.pt`, `orcamento@nbtech.pt`, `suporte@nbtech.pt`,
 `nuno.batista@nbtech.pt`.
 
-Configuração no `.env` da N100:
+Cada tipo de email tem um remetente próprio (mailers Laravel em `config/mail.php`):
+
+| Mailer | Usado para | Remetente (From) | Variáveis de credenciais |
+|---|---|---|---|
+| `smtp` (default) | Contacto e testemunhos | `contacto@nbtech.pt` | `MAIL_USERNAME` / `MAIL_PASSWORD` |
+| `orcamento` | Notificações de pedidos de orçamento | `orcamento@nbtech.pt` | `MAIL_ORCAMENTO_USERNAME` / `MAIL_ORCAMENTO_PASSWORD` |
+| `geral` | Envio de PDFs por email (admin) | `geral@nbtech.pt` | `MAIL_GERAL_USERNAME` / `MAIL_GERAL_PASSWORD` |
+
+Os três usam o mesmo servidor SMTP:
+```env
+MAIL_MAILER=smtp
+MAIL_SCHEME=smtps
+MAIL_HOST=mx.polopomail.com
+MAIL_PORT=465
+```
+Se uma password específica ficar vazia, é usada `MAIL_PASSWORD` como fallback.
+
+Configuração completa no `.env` da N100:
 
 ```env
 MAIL_MAILER=smtp
@@ -83,6 +100,10 @@ MAIL_HOST=mx.polpomail.com
 MAIL_PORT=465
 MAIL_USERNAME=contacto@nbtech.pt
 MAIL_PASSWORD=<password ou app password de contacto@nbtech.pt>
+MAIL_ORCAMENTO_USERNAME=orcamento@nbtech.pt
+MAIL_ORCAMENTO_PASSWORD=<password ou app password de orcamento@nbtech.pt>
+MAIL_GERAL_USERNAME=geral@nbtech.pt
+MAIL_GERAL_PASSWORD=<password ou app password de geral@nbtech.pt>
 MAIL_FROM_ADDRESS=contacto@nbtech.pt
 MAIL_FROM_NAME=NBTech
 CONTACT_RECIPIENT_EMAIL=contacto@nbtech.pt
@@ -94,10 +115,12 @@ INVOICE_COMPANY_EMAIL="geral@nbtech.pt"
 - Host confirmado pelo DNS (`MX nbtech.pt` → `mx.polpomail.com`); a porta 465 usa TLS
   implícito (`MAIL_SCHEME=smtps`). A porta 587 também aceita STARTTLS (`MAIL_SCHEME=smtp`).
 - As caixas têm 2-step verification ativa; se o login normal falhar no SMTP, gerar uma
-  app password no Polopmail para `contacto@nbtech.pt`.
-- Enquanto `MAIL_PASSWORD` estiver vazio, manter `MAIL_MAILER=log` para não encher
-  `failed_jobs`; depois de preencher a password, mudar para `MAIL_MAILER=smtp` e correr
+  app password no Polopmail para a caixa respetiva.
+- Enquanto as passwords estiverem vazias, manter `MAIL_MAILER=log` para não encher
+  `failed_jobs`; depois de preencher, mudar para `MAIL_MAILER=smtp` e correr
   `docker compose up -d` (ou esperar pelo auto-deploy).
+- O envio de PDFs por email faz-se na página de detalhe de um orçamento no admin
+  (secção “Enviar PDF por email”); usa o mailer `geral`.
 
 ## Cloudflare (adicionar apenas a rota nova)
 

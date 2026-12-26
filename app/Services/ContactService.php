@@ -39,7 +39,7 @@ class ContactService
             'type' => ContactMessageTypes::BUDGET,
         ]);
 
-        $this->sendNotification(fn () => Mail::to(config('mail.recipients.budget'))->queue(new NewBudgetRequestMail($message)));
+        $this->sendNotification(fn () => Mail::mailer('orcamento')->to(config('mail.recipients.budget'))->queue(new NewBudgetRequestMail($message)));
 
         return $message;
     }

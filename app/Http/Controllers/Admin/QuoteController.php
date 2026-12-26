@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Actions\Quote\DownloadQuoteDocument;
+use App\Actions\Quote\SendQuoteDocument;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\StoreQuoteRequest;
 use App\Http\Requests\Admin\UpdateQuoteRequest;
@@ -14,6 +15,7 @@ use App\Support\QuoteStatuses;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
@@ -127,6 +129,24 @@ class QuoteController extends Controller
         $this->authorize('view', $quote);
 
         return $downloadQuoteDocument->handle($quote, $type);
+    }
+
+    public function sendDocument(Request $request, Quote $quote, SendQuoteDocument $sendQuoteDocument): RedirectResponse
+    {
+        $this->authorize('update', $quote);
+
+        $validated = $request->validate([
+            'type' => ['required', 'string', Rule::in(['orcamento', ...QuoteDocumentTypes::values()])],
+            'email' => ['required', 'email:rfc', 'max:160'],
+        ]);
+
+        try {
+            $sendQuoteDocument->handle($quote, $validated['type'], $validated['email']);
+        } catch (\DomainException $exception) {
+            return back()->with('error', $exception->getMessage());
+        }
+
+        return back()->with('status', 'PDF enviado por email para '.$validated['email'].'.');
     }
 
     public function markInvoiced(Quote $quote, QuoteService $service): RedirectResponse

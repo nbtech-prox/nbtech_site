@@ -121,4 +121,37 @@
             </div>
         @endif
     </article>
+
+    <article class="panel mt-6 p-6">
+        <h2 class="text-lg font-semibold">Enviar PDF por email</h2>
+        <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">O email é enviado a partir de <strong>geral@nbtech.pt</strong>.</p>
+
+        <form method="POST" action="{{ route('admin.quotes.send-pdf', $quote) }}" class="mt-4 flex flex-col gap-3 md:flex-row md:items-end">
+            @csrf
+            <div class="w-full md:max-w-xs">
+                <label for="send_pdf_type" class="mb-1 block text-sm font-medium">Documento</label>
+                <select id="send_pdf_type" name="type" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900">
+                    <option value="orcamento" @selected(old('type') === 'orcamento')>Orçamento</option>
+                    @if ($quote->proforma_number)
+                        <option value="proforma" @selected(old('type') === 'proforma')>Fatura Proforma</option>
+                    @endif
+                    @if ($quote->invoice_receipt_number)
+                        <option value="fatura-recibo" @selected(old('type') === 'fatura-recibo')>Fatura/Recibo</option>
+                    @endif
+                </select>
+            </div>
+            <div class="w-full md:max-w-md">
+                <label for="send_pdf_email" class="mb-1 block text-sm font-medium">Email do destinatário</label>
+                <input id="send_pdf_email" name="email" type="email" required value="{{ old('email', $quote->client_email) }}" placeholder="cliente@exemplo.pt" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900">
+            </div>
+            <button type="submit" class="btn-primary">Enviar PDF</button>
+        </form>
+
+        @error('email')
+            <p class="mt-1 text-xs text-rose-600 dark:text-rose-400">{{ $message }}</p>
+        @enderror
+        @error('type')
+            <p class="mt-1 text-xs text-rose-600 dark:text-rose-400">{{ $message }}</p>
+        @enderror
+    </article>
 @endsection

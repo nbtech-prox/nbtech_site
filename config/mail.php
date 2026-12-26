@@ -47,6 +47,42 @@ return [
             'password' => env('MAIL_PASSWORD'),
             'timeout' => null,
             'local_domain' => env('MAIL_EHLO_DOMAIN', parse_url((string) env('APP_URL', 'http://localhost'), PHP_URL_HOST)),
+            'from' => [
+                'address' => env('MAIL_FROM_ADDRESS', 'contacto@nbtech.pt'),
+                'name' => env('MAIL_FROM_NAME', 'NBTech'),
+            ],
+        ],
+
+        'orcamento' => [
+            'transport' => 'smtp',
+            'scheme' => env('MAIL_SCHEME'),
+            'url' => env('MAIL_URL'),
+            'host' => env('MAIL_HOST', '127.0.0.1'),
+            'port' => env('MAIL_PORT', 2525),
+            'username' => env('MAIL_ORCAMENTO_USERNAME', 'orcamento@nbtech.pt'),
+            'password' => env('MAIL_ORCAMENTO_PASSWORD', env('MAIL_PASSWORD')),
+            'timeout' => null,
+            'local_domain' => env('MAIL_EHLO_DOMAIN', parse_url((string) env('APP_URL', 'http://localhost'), PHP_URL_HOST)),
+            'from' => [
+                'address' => env('MAIL_ORCAMENTO_FROM_ADDRESS', 'orcamento@nbtech.pt'),
+                'name' => env('MAIL_FROM_NAME', 'NBTech'),
+            ],
+        ],
+
+        'geral' => [
+            'transport' => 'smtp',
+            'scheme' => env('MAIL_SCHEME'),
+            'url' => env('MAIL_URL'),
+            'host' => env('MAIL_HOST', '127.0.0.1'),
+            'port' => env('MAIL_PORT', 2525),
+            'username' => env('MAIL_GERAL_USERNAME', 'geral@nbtech.pt'),
+            'password' => env('MAIL_GERAL_PASSWORD', env('MAIL_PASSWORD')),
+            'timeout' => null,
+            'local_domain' => env('MAIL_EHLO_DOMAIN', parse_url((string) env('APP_URL', 'http://localhost'), PHP_URL_HOST)),
+            'from' => [
+                'address' => env('MAIL_GERAL_FROM_ADDRESS', 'geral@nbtech.pt'),
+                'name' => env('MAIL_FROM_NAME', 'NBTech'),
+            ],
         ],
 
         'ses' => [

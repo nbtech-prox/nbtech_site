@@ -38,6 +38,7 @@ Route::middleware(['auth', 'admin.role'])->prefix('admin')->name('admin.')->grou
     Route::resource('projects', AdminProjectController::class)->except('show');
     Route::resource('quotes', AdminQuoteController::class);
     Route::get('quotes/{quote}/pdf/{type}', [AdminQuoteController::class, 'downloadDocument'])->name('quotes.pdf');
+    Route::post('quotes/{quote}/send-pdf', [AdminQuoteController::class, 'sendDocument'])->name('quotes.send-pdf');
     Route::patch('quotes/{quote}/mark-invoiced', [AdminQuoteController::class, 'markInvoiced'])->name('quotes.mark-invoiced');
     Route::patch('quotes/{quote}/mark-paid', [AdminQuoteController::class, 'markPaid'])->name('quotes.mark-paid');
     Route::patch('quotes/{quote}/cancel', [AdminQuoteController::class, 'cancel'])->name('quotes.cancel');

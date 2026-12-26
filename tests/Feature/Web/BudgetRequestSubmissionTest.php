@@ -52,6 +52,7 @@ class BudgetRequestSubmissionTest extends TestCase
 
         Mail::assertQueued(NewBudgetRequestMail::class, function (NewBudgetRequestMail $mail): bool {
             return $mail->hasTo('orcamento@nbtech.pt')
+                && $mail->mailer === 'orcamento'
                 && $mail->message->email === 'miguel@empresa.pt';
         });
     }
@@ -60,10 +61,16 @@ class BudgetRequestSubmissionTest extends TestCase
     {
         config(['mail.recipients.budget' => 'orcamento@nbtech.pt']);
 
-        Mail::shouldReceive('to')
+        $mailer = \Mockery::mock();
+        $mailer->shouldReceive('to')
             ->once()
             ->with('orcamento@nbtech.pt')
             ->andThrow(new RuntimeException('SMTP indisponível'));
+
+        Mail::shouldReceive('mailer')
+            ->once()
+            ->with('orcamento')
+            ->andReturn($mailer);
 
         $payload = [
             'name' => 'Miguel Costa',

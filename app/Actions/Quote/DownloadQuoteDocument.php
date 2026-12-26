@@ -2,10 +2,12 @@
 
 namespace App\Actions\Quote;
 
+use App\DTOs\QuoteDocumentData;
 use App\Models\Quote;
 use App\Services\QuoteService;
 use App\Support\QuoteDocumentTypes;
 use Illuminate\Http\Response;
+use InvalidArgumentException;
 use Symfony\Component\HttpFoundation\Response as SymfonyResponse;
 
 class DownloadQuoteDocument
@@ -14,17 +16,34 @@ class DownloadQuoteDocument
 
     public function handle(Quote $quote, string $type): Response
     {
+        try {
+            $document = $this->build($quote, $type);
+        } catch (InvalidArgumentException $exception) {
+            abort(404, $exception->getMessage());
+        } catch (\DomainException $exception) {
+            abort(SymfonyResponse::HTTP_CONFLICT, $exception->getMessage());
+        }
+
+        return response($document->content, 200, [
+            'Content-Type' => 'application/pdf',
+            'Content-Disposition' => 'attachment; filename="'.$document->filename.'"',
+            'Cache-Control' => 'no-store, no-cache, must-revalidate, max-age=0',
+            'Pragma' => 'no-cache',
+            'Expires' => 'Fri, 01 Jan 1990 00:00:00 GMT',
+        ]);
+    }
+
+    public function build(Quote $quote, string $type): QuoteDocumentData
+    {
         $quote->load('items');
 
         $types = ['orcamento' => 'Orçamento'] + QuoteDocumentTypes::labels();
 
-        abort_unless(isset($types[$type]), 404);
-
-        try {
-            $documentNumber = $this->quotes->resolveDocumentNumber($quote, $type);
-        } catch (\DomainException $exception) {
-            abort(SymfonyResponse::HTTP_CONFLICT, $exception->getMessage());
+        if (! isset($types[$type])) {
+            throw new InvalidArgumentException('Tipo de documento inválido.');
         }
+
+        $documentNumber = $this->quotes->resolveDocumentNumber($quote, $type);
 
         $pdf = app('dompdf.wrapper')->loadView('admin.quotes.pdf', [
             'quote' => $quote,
@@ -36,9 +55,11 @@ class DownloadQuoteDocument
 
         $filename = sprintf('%s-%s-%s.pdf', strtolower($documentNumber), $type, now()->format('YmdHis'));
 
-        return $pdf->download($filename)
-            ->header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0')
-            ->header('Pragma', 'no-cache')
-            ->header('Expires', 'Fri, 01 Jan 1990 00:00:00 GMT');
+        return new QuoteDocumentData(
+            content: $pdf->output(),
+            filename: $filename,
+            documentType: $types[$type],
+            documentNumber: $documentNumber,
+        );
     }
 }
