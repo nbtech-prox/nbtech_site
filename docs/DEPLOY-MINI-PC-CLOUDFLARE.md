@@ -81,20 +81,20 @@ MAIL_MAILER=smtp
 MAIL_SCHEME=smtps
 MAIL_HOST=mx.polpomail.com
 MAIL_PORT=465
-MAIL_USERNAME=geral@nbtech.pt
-MAIL_PASSWORD=<password ou app password de geral@nbtech.pt>
-MAIL_FROM_ADDRESS=geral@nbtech.pt
+MAIL_USERNAME=contacto@nbtech.pt
+MAIL_PASSWORD=<password ou app password de contacto@nbtech.pt>
+MAIL_FROM_ADDRESS=contacto@nbtech.pt
 MAIL_FROM_NAME=NBTech
 CONTACT_RECIPIENT_EMAIL=contacto@nbtech.pt
 BUDGET_RECIPIENT_EMAIL=orcamento@nbtech.pt
 TESTIMONIAL_RECIPIENT_EMAIL=contacto@nbtech.pt
-INVOICE_COMPANY_EMAIL="geral@nbtech.pt"
+INVOICE_COMPANY_EMAIL="contacto@nbtech.pt"
 ```
 
 - Host confirmado pelo DNS (`MX nbtech.pt` → `mx.polpomail.com`); a porta 465 usa TLS
   implícito (`MAIL_SCHEME=smtps`). A porta 587 também aceita STARTTLS (`MAIL_SCHEME=smtp`).
 - As caixas têm 2-step verification ativa; se o login normal falhar no SMTP, gerar uma
-  app password no Polopmail para `geral@nbtech.pt`.
+  app password no Polopmail para `contacto@nbtech.pt`.
 - Enquanto `MAIL_PASSWORD` estiver vazio, manter `MAIL_MAILER=log` para não encher
   `failed_jobs`; depois de preencher a password, mudar para `MAIL_MAILER=smtp` e correr
   `docker compose up -d` (ou esperar pelo auto-deploy).
