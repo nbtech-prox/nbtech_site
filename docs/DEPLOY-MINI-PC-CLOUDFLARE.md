@@ -76,7 +76,7 @@ Configuração SMTP recomendada no `.env` da N100:
 ```env
 MAIL_MAILER=smtp
 MAIL_SCHEME=smtps
-MAIL_HOST=mx.polopomail.com
+MAIL_HOST=mx.polpomail.com
 MAIL_PORT=465
 MAIL_USERNAME=geral@nbtech.pt
 MAIL_PASSWORD=<password ou app password da caixa geral@nbtech.pt>
@@ -88,7 +88,7 @@ TESTIMONIAL_RECIPIENT_EMAIL=contacto@nbtech.pt
 INVOICE_COMPANY_EMAIL="geral@nbtech.pt"
 ```
 
-- Host confirmado pelo DNS (`MX nbtech.pt` → `mx.polopomail.com`); a porta 465 usa TLS
+- Host confirmado pelo DNS (`MX nbtech.pt` → `mx.polpomail.com`); a porta 465 usa TLS
   implícito (`MAIL_SCHEME=smtps`). A porta 587 também aceita STARTTLS (`MAIL_SCHEME=smtp`).
 - As caixas têm 2-step verification ativa; se o login normal falhar no SMTP, gerar uma
   app password no Polopmail para `geral@nbtech.pt`.
