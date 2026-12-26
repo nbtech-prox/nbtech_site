@@ -1,5 +1,11 @@
 <?php
 
+$orcamentoToken = env('MAIL_ORCAMENTO_PASSWORD');
+$geralToken = env('MAIL_GERAL_PASSWORD');
+
+$fallbackUsername = env('MAIL_USERNAME', 'contato@nbtech.pt');
+$fallbackFromAddress = env('MAIL_FROM_ADDRESS', 'contato@nbtech.pt');
+
 return [
 
     /*
@@ -48,7 +54,7 @@ return [
             'timeout' => null,
             'local_domain' => env('MAIL_EHLO_DOMAIN', parse_url((string) env('APP_URL', 'http://localhost'), PHP_URL_HOST)),
             'from' => [
-                'address' => env('MAIL_FROM_ADDRESS', 'contacto@nbtech.pt'),
+                'address' => env('MAIL_FROM_ADDRESS', 'contato@nbtech.pt'),
                 'name' => env('MAIL_FROM_NAME', 'NBTech'),
             ],
         ],
@@ -59,12 +65,12 @@ return [
             'url' => env('MAIL_URL'),
             'host' => env('MAIL_HOST', '127.0.0.1'),
             'port' => env('MAIL_PORT', 2525),
-            'username' => env('MAIL_ORCAMENTO_USERNAME', 'orcamento@nbtech.pt'),
-            'password' => env('MAIL_ORCAMENTO_PASSWORD', env('MAIL_PASSWORD')),
+            'username' => $orcamentoToken ? env('MAIL_ORCAMENTO_USERNAME', 'orcamento@nbtech.pt') : $fallbackUsername,
+            'password' => $orcamentoToken ?: env('MAIL_PASSWORD'),
             'timeout' => null,
             'local_domain' => env('MAIL_EHLO_DOMAIN', parse_url((string) env('APP_URL', 'http://localhost'), PHP_URL_HOST)),
             'from' => [
-                'address' => env('MAIL_ORCAMENTO_FROM_ADDRESS', 'orcamento@nbtech.pt'),
+                'address' => $orcamentoToken ? env('MAIL_ORCAMENTO_FROM_ADDRESS', 'orcamento@nbtech.pt') : $fallbackFromAddress,
                 'name' => env('MAIL_FROM_NAME', 'NBTech'),
             ],
         ],
@@ -75,12 +81,12 @@ return [
             'url' => env('MAIL_URL'),
             'host' => env('MAIL_HOST', '127.0.0.1'),
             'port' => env('MAIL_PORT', 2525),
-            'username' => env('MAIL_GERAL_USERNAME', 'geral@nbtech.pt'),
-            'password' => env('MAIL_GERAL_PASSWORD', env('MAIL_PASSWORD')),
+            'username' => $geralToken ? env('MAIL_GERAL_USERNAME', 'geral@nbtech.pt') : $fallbackUsername,
+            'password' => $geralToken ?: env('MAIL_PASSWORD'),
             'timeout' => null,
             'local_domain' => env('MAIL_EHLO_DOMAIN', parse_url((string) env('APP_URL', 'http://localhost'), PHP_URL_HOST)),
             'from' => [
-                'address' => env('MAIL_GERAL_FROM_ADDRESS', 'geral@nbtech.pt'),
+                'address' => $geralToken ? env('MAIL_GERAL_FROM_ADDRESS', 'geral@nbtech.pt') : $fallbackFromAddress,
                 'name' => env('MAIL_FROM_NAME', 'NBTech'),
             ],
         ],
@@ -152,9 +158,9 @@ return [
     ],
 
     'recipients' => [
-        'contact' => env('CONTACT_RECIPIENT_EMAIL', 'contacto@nbtech.pt'),
+        'contact' => env('CONTACT_RECIPIENT_EMAIL', 'contato@nbtech.pt'),
         'budget' => env('BUDGET_RECIPIENT_EMAIL', 'orcamento@nbtech.pt'),
-        'testimonial' => env('TESTIMONIAL_RECIPIENT_EMAIL', env('CONTACT_RECIPIENT_EMAIL', 'contacto@nbtech.pt')),
+        'testimonial' => env('TESTIMONIAL_RECIPIENT_EMAIL', env('CONTACT_RECIPIENT_EMAIL', 'contato@nbtech.pt')),
     ],
 
 ];

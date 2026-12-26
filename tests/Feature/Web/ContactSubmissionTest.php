@@ -15,7 +15,7 @@ class ContactSubmissionTest extends TestCase
     public function test_contact_form_creates_a_contact_message(): void
     {
         Mail::fake();
-        config(['mail.recipients.contact' => 'contacto@nbtech.pt']);
+        config(['mail.recipients.contact' => 'contato@nbtech.pt']);
 
         $payload = [
             'name' => 'Rita Silva',
@@ -36,7 +36,7 @@ class ContactSubmissionTest extends TestCase
         ]);
 
         Mail::assertQueued(NewContactMessageMail::class, function (NewContactMessageMail $mail): bool {
-            return $mail->hasTo('contacto@nbtech.pt')
+            return $mail->hasTo('contato@nbtech.pt')
                 && $mail->message->email === 'rita@empresa.pt';
         });
     }
@@ -56,11 +56,11 @@ class ContactSubmissionTest extends TestCase
 
     public function test_contact_form_still_succeeds_when_mail_delivery_fails(): void
     {
-        config(['mail.recipients.contact' => 'contacto@nbtech.pt']);
+        config(['mail.recipients.contact' => 'contato@nbtech.pt']);
 
         Mail::shouldReceive('to')
             ->once()
-            ->with('contacto@nbtech.pt')
+            ->with('contato@nbtech.pt')
             ->andThrow(new RuntimeException('SMTP indisponível'));
 
         $response = $this->post(route('contact.store'), [

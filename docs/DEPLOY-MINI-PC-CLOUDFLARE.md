@@ -70,7 +70,7 @@ O entrypoint do contentor (`docker/entrypoint.sh`) corre em cada arranque:
 **Não usar Brevo neste site.** O Brevo é pago e é usado apenas pelo `nbtechgest`
 (`encomendas@nbtech.pt`). Este projeto envia email pelo SMTP do Polopmail.
 
-Caixas existentes em `nbtech.pt` (Polopmail): `contacto@nbtech.pt`,
+Caixas existentes em `nbtech.pt` (Polopmail): `contato@nbtech.pt`,
 `geral@nbtech.pt`, `orcamento@nbtech.pt`, `suporte@nbtech.pt`,
 `nuno.batista@nbtech.pt`.
 
@@ -78,7 +78,7 @@ Cada tipo de email tem um remetente próprio (mailers Laravel em `config/mail.ph
 
 | Mailer | Usado para | Remetente (From) | Variáveis de credenciais |
 |---|---|---|---|
-| `smtp` (default) | Contacto e testemunhos | `contacto@nbtech.pt` | `MAIL_USERNAME` / `MAIL_PASSWORD` |
+| `smtp` (default) | Contacto e testemunhos | `contato@nbtech.pt` | `MAIL_USERNAME` / `MAIL_PASSWORD` |
 | `orcamento` | Notificações de pedidos de orçamento | `orcamento@nbtech.pt` | `MAIL_ORCAMENTO_USERNAME` / `MAIL_ORCAMENTO_PASSWORD` |
 | `geral` | Envio de PDFs por email (admin) | `geral@nbtech.pt` | `MAIL_GERAL_USERNAME` / `MAIL_GERAL_PASSWORD` |
 
@@ -98,17 +98,17 @@ MAIL_MAILER=smtp
 MAIL_SCHEME=smtps
 MAIL_HOST=mx.polpomail.com
 MAIL_PORT=465
-MAIL_USERNAME=contacto@nbtech.pt
-MAIL_PASSWORD=<token pm_... com permissão Send de contacto@nbtech.pt>
+MAIL_USERNAME=contato@nbtech.pt
+MAIL_PASSWORD=<token pm_... com permissão Send de contato@nbtech.pt>
 MAIL_ORCAMENTO_USERNAME=orcamento@nbtech.pt
 MAIL_ORCAMENTO_PASSWORD=<token pm_... com permissão Send de orcamento@nbtech.pt>
 MAIL_GERAL_USERNAME=geral@nbtech.pt
 MAIL_GERAL_PASSWORD=<token pm_... com permissão Send de geral@nbtech.pt>
-MAIL_FROM_ADDRESS=contacto@nbtech.pt
+MAIL_FROM_ADDRESS=contato@nbtech.pt
 MAIL_FROM_NAME=NBTech
-CONTACT_RECIPIENT_EMAIL=contacto@nbtech.pt
+CONTACT_RECIPIENT_EMAIL=contato@nbtech.pt
 BUDGET_RECIPIENT_EMAIL=orcamento@nbtech.pt
-TESTIMONIAL_RECIPIENT_EMAIL=contacto@nbtech.pt
+TESTIMONIAL_RECIPIENT_EMAIL=contato@nbtech.pt
 INVOICE_COMPANY_EMAIL="geral@nbtech.pt"
 ```
 
@@ -116,7 +116,7 @@ INVOICE_COMPANY_EMAIL="geral@nbtech.pt"
   implícito (`MAIL_SCHEME=smtps`). A porta 587 também aceita STARTTLS (`MAIL_SCHEME=smtp`).
 - O Polpo Mail **não aceita a password da conta** em SMTP: usa sempre um **token de acesso
   pessoal** (`pm_...`), criado no webmail da caixa em **Settings › Access tokens**, com a
-  permissão **Send** (para SMTP). O username é o endereço completo (ex.: `contacto@nbtech.pt`)
+  permissão **Send** (para SMTP). O username é o endereço completo (ex.: `contato@nbtech.pt`)
   e a password SMTP é esse token. Tokens de caixas diferentes não são intercambiáveis: criar
   um token por caixa usada como remetente.
 - O Polpo Mail bloqueia a rede 10 minutos após uma tentativa falhada de autenticação
