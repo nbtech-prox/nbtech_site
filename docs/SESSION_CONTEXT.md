@@ -47,7 +47,7 @@
   `smtp` (contacto@ — contacto/testemunhos), `orcamento` (orcamento@ — pedidos de orçamento)
   e `geral` (geral@ — envio de PDFs por email no admin). Email fiscal dos PDFs: `geral@nbtech.pt`.
   **Nunca usar Brevo neste projeto** — o Brevo é pago e é exclusivo do `nbtechgest`
-  (`encomendas@nbtech.pt`). Falta preencher as passwords/app passwords das caixas no `.env` da N100.
+  (`encomendas@nbtech.pt`). Falta preencher os tokens de acesso (`pm_...`, scope Send) de cada caixa no `.env` da N100 (o Polpo Mail não aceita a password da conta em SMTP; bloqueia a rede 10 minutos após uma tentativa falhada).
 
 ## Como correr os testes localmente
 O `phpunit.xml` usa PostgreSQL (`nbtech_test`, user `postgres`, password vazio).

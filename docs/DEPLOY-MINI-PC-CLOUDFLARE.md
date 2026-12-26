@@ -99,11 +99,11 @@ MAIL_SCHEME=smtps
 MAIL_HOST=mx.polpomail.com
 MAIL_PORT=465
 MAIL_USERNAME=contacto@nbtech.pt
-MAIL_PASSWORD=<password ou app password de contacto@nbtech.pt>
+MAIL_PASSWORD=<token pm_... com permissão Send de contacto@nbtech.pt>
 MAIL_ORCAMENTO_USERNAME=orcamento@nbtech.pt
-MAIL_ORCAMENTO_PASSWORD=<password ou app password de orcamento@nbtech.pt>
+MAIL_ORCAMENTO_PASSWORD=<token pm_... com permissão Send de orcamento@nbtech.pt>
 MAIL_GERAL_USERNAME=geral@nbtech.pt
-MAIL_GERAL_PASSWORD=<password ou app password de geral@nbtech.pt>
+MAIL_GERAL_PASSWORD=<token pm_... com permissão Send de geral@nbtech.pt>
 MAIL_FROM_ADDRESS=contacto@nbtech.pt
 MAIL_FROM_NAME=NBTech
 CONTACT_RECIPIENT_EMAIL=contacto@nbtech.pt
@@ -114,8 +114,13 @@ INVOICE_COMPANY_EMAIL="geral@nbtech.pt"
 
 - Host confirmado pelo DNS (`MX nbtech.pt` → `mx.polpomail.com`); a porta 465 usa TLS
   implícito (`MAIL_SCHEME=smtps`). A porta 587 também aceita STARTTLS (`MAIL_SCHEME=smtp`).
-- As caixas têm 2-step verification ativa; se o login normal falhar no SMTP, gerar uma
-  app password no Polopmail para a caixa respetiva.
+- O Polpo Mail **não aceita a password da conta** em SMTP: usa sempre um **token de acesso
+  pessoal** (`pm_...`), criado no webmail da caixa em **Settings › Access tokens**, com a
+  permissão **Send** (para SMTP). O username é o endereço completo (ex.: `contacto@nbtech.pt`)
+  e a password SMTP é esse token. Tokens de caixas diferentes não são intercambiáveis: criar
+  um token por caixa usada como remetente.
+- O Polpo Mail bloqueia a rede 10 minutos após uma tentativa falhada de autenticação
+  (“Too many failed attempts”). Não repetir tentativas durante esse período.
 - Enquanto as passwords estiverem vazias, manter `MAIL_MAILER=log` para não encher
   `failed_jobs`; depois de preencher, mudar para `MAIL_MAILER=smtp` e correr
   `docker compose up -d` (ou esperar pelo auto-deploy).
