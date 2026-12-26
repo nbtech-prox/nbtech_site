@@ -29,7 +29,7 @@ services:
       POSTGRES_USER: ${DB_USERNAME:-nbtech}
       POSTGRES_PASSWORD: ${DB_PASSWORD:?Defina DB_PASSWORD no ficheiro .env}
     volumes:
-      - db-data:/var/lib/postgresql/data
+      - db-data:/var/lib/postgresql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-nbtech} -d ${DB_DATABASE:-nbtech}"]
       interval: 5s
