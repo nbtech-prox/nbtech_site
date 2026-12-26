@@ -39,13 +39,14 @@
   emails em fila (`ShouldQueue`); notificação de testemunhos; N+1 de media corrigido; `MediaUrl` centralizado.
 - BD: novas migrações `document_sequences` e índices/soft deletes (`quotes`, `quote_items`, `contact_messages`,
   `testimonials`).
-- Testes: 65 testes a passar (suite completa), incluindo novos testes de orçamentos, media, SEO,
+- Testes: 67 testes a passar (suite completa), incluindo novos testes de orçamentos, media, SEO,
   password reset, seeder, pesquisa case-insensitive e validação PT.
 - Documentação: `.env.example`, `README.md`, `AGENTS.md`, `docs/DEPLOYMENT.md`,
   `docs/DEPLOY-MINI-PC-CLOUDFLARE.md`, `deploy/.env.production.example`.
-- Email: transporte `brevo` (API Brevo, mesmo mecanismo do `nbtechgest`) com `symfony/brevo-mailer`;
-  remetente `geral@nbtech.pt`, destinatários `contacto@nbtech.pt` / `orcamento@nbtech.pt`.
-  SMTP Polopmail (`mx.polpomail.com:465`) fica como alternativa.
+- Email: **SMTP Polopmail** (`mx.polpomail.com:465`, `MAIL_SCHEME=smtps`) com remetente `geral@nbtech.pt`,
+  destinatários `contacto@nbtech.pt` / `orcamento@nbtech.pt` / `contacto@nbtech.pt`.
+  **Nunca usar Brevo neste projeto** — o Brevo é pago e é exclusivo do `nbtechgest`
+  (`encomendas@nbtech.pt`). Falta apenas a password/app password da caixa no `.env` da N100.
 
 ## Como correr os testes localmente
 O `phpunit.xml` usa PostgreSQL (`nbtech_test`, user `postgres`, password vazio).
