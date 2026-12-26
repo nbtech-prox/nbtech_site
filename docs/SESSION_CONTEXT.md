@@ -43,6 +43,9 @@
   password reset, seeder, pesquisa case-insensitive e validação PT.
 - Documentação: `.env.example`, `README.md`, `AGENTS.md`, `docs/DEPLOYMENT.md`,
   `docs/DEPLOY-MINI-PC-CLOUDFLARE.md`, `deploy/.env.production.example`.
+- Email: transporte `brevo` (API Brevo, mesmo mecanismo do `nbtechgest`) com `symfony/brevo-mailer`;
+  remetente `geral@nbtech.pt`, destinatários `contacto@nbtech.pt` / `orcamento@nbtech.pt`.
+  SMTP Polopmail (`mx.polpomail.com:465`) fica como alternativa.
 
 ## Como correr os testes localmente
 O `phpunit.xml` usa PostgreSQL (`nbtech_test`, user `postgres`, password vazio).

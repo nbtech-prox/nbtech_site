@@ -65,21 +65,19 @@ O entrypoint do contentor (`docker/entrypoint.sh`) corre em cada arranque:
 4. executa `php artisan migrate --force` quando `RUN_MIGRATIONS=true` (default);
 5. arranca Nginx, PHP-FPM e o queue worker via Supervisor.
 
-## Email (Polopmail)
+## Email (Brevo API — mesmo mecanismo do nbtechgest)
 
-Caixas existentes em `nbtech.pt` (painel Polopmail): `contacto@nbtech.pt`,
-`geral@nbtech.pt`, `orcamento@nbtech.pt`, `suporte@nbtech.pt`,
-`nuno.batista@nbtech.pt`.
+O `nbtechgest` envia emails pela API transacional da Brevo
+(`POST https://api.brevo.com/v3/smtp/email`) com `BREVO_API_KEY`.
+Este projeto usa o mesmo mecanismo: transporte `brevo` registado em
+`app/Providers/AppServiceProvider.php` e configurado em `config/mail.php`
+(`mailers.brevo`), com recurso a `symfony/brevo-mailer`.
 
-Configuração SMTP recomendada no `.env` da N100:
+Configuração no `.env` da N100:
 
 ```env
-MAIL_MAILER=smtp
-MAIL_SCHEME=smtps
-MAIL_HOST=mx.polpomail.com
-MAIL_PORT=465
-MAIL_USERNAME=geral@nbtech.pt
-MAIL_PASSWORD=<password ou app password da caixa geral@nbtech.pt>
+MAIL_MAILER=brevo
+BREVO_API_KEY=<mesma chave usada no nbtechgest>
 MAIL_FROM_ADDRESS=geral@nbtech.pt
 MAIL_FROM_NAME=NBTech
 CONTACT_RECIPIENT_EMAIL=contacto@nbtech.pt
@@ -88,13 +86,13 @@ TESTIMONIAL_RECIPIENT_EMAIL=contacto@nbtech.pt
 INVOICE_COMPANY_EMAIL="geral@nbtech.pt"
 ```
 
-- Host confirmado pelo DNS (`MX nbtech.pt` → `mx.polpomail.com`); a porta 465 usa TLS
-  implícito (`MAIL_SCHEME=smtps`). A porta 587 também aceita STARTTLS (`MAIL_SCHEME=smtp`).
-- As caixas têm 2-step verification ativa; se o login normal falhar no SMTP, gerar uma
-  app password no Polopmail para `geral@nbtech.pt`.
-- Enquanto `MAIL_PASSWORD` estiver vazio, manter `MAIL_MAILER=log` para não encher
-  `failed_jobs`; depois de preencher a password, mudar para `MAIL_MAILER=smtp` e correr
-  `docker compose up -d` (ou esperar pelo auto-deploy).
+- Caixas existentes em `nbtech.pt` (Polopmail): `contacto@nbtech.pt`,
+  `geral@nbtech.pt`, `orcamento@nbtech.pt`, `suporte@nbtech.pt`,
+  `nuno.batista@nbtech.pt`.
+- O envio já foi testado com o remetente `geral@nbtech.pt` pela API da Brevo.
+- Alternativa (não usada): SMTP do Polopmail em `mx.polpomail.com:465`
+  (`MAIL_SCHEME=smtps`, TLS implícito) com uma password/app password da caixa;
+  as contas têm 2-step verification ativa.
 
 ## Cloudflare (adicionar apenas a rota nova)
 

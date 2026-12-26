@@ -13,7 +13,9 @@
         "laravel/tinker": "^3.0",
         "predis/predis": "^3.4",
         "spatie/laravel-medialibrary": "^11.21",
-        "spatie/laravel-permission": "^8.0"
+        "spatie/laravel-permission": "^8.0",
+        "symfony/brevo-mailer": "^8.2",
+        "symfony/http-client": "^8.0"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",
