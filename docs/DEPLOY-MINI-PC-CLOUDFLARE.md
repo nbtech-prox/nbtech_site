@@ -132,6 +132,9 @@ INVOICE_COMPANY_EMAIL="geral@nbtech.pt"
 O túnel `salonos-n100` já existe e já serve `salons.nbtech.pt` e `gest.nbtech.pt`.
 Não alterar essas rotas.
 
+> Nota: o redirecionamento `www.nbtech.pt` → `nbtech.pt` também é feito na aplicação pelo middleware
+> `App\Http\Middleware\RedirectWwwToCanonical` (301/308), não sendo necessário criar Redirect Rule na Cloudflare.
+
 1. Cloudflare Dashboard → **Zero Trust** → **Networks** → **Tunnels** → `salonos-n100`
 2. **Routes** → **Add route**
    - Hostname: `nbtech.pt`
@@ -198,7 +201,16 @@ utilizador `root` e é usado pelos backups do salonos/nbtechgest).
 35 3 * * * /home/nbtech/nbtech/deploy/backup.sh >/dev/null 2>&1
 ```
 
-- Restauro de exemplo:
+- Teste de restauro automático: `deploy/restore-test.sh` restaura o dump mais recente numa
+  BD temporária, valida `SELECT 1 FROM users LIMIT 1` e apaga-a. Resultado em
+  `~/.monitor-state/nbtech-restore-result` e log em `~/nbtech-backups/restore-test.log`.
+  Agendar (domingo às 04:45):
+
+```cron
+45 4 * * 0 /home/nbtech/nbtech/deploy/restore-test.sh >/dev/null 2>&1
+```
+
+- Restauro manual de exemplo:
 
 ```bash
 cd /home/nbtech/nbtech

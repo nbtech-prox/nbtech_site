@@ -39,13 +39,17 @@
   emails em fila (`ShouldQueue`); notificação de testemunhos; N+1 de media corrigido; `MediaUrl` centralizado.
 - BD: novas migrações `document_sequences` e índices/soft deletes (`quotes`, `quote_items`, `contact_messages`,
   `testimonials`).
-- Testes: 67 testes a passar (suite completa)
+- Testes: 69 testes a passar (suite completa)
 - Email: **SMTP Polpo Mail** (`mx.polpomail.com:465`, `MAIL_SCHEME=smtps`) com 3 mailers:
   `smtp` (contato@ — contacto/testemunhos), `orcamento` (orcamento@ — pedidos de orçamento)
   e `geral` (geral@ — envio de PDFs por email no admin). Email fiscal dos PDFs: `geral@nbtech.pt`.
   **Nunca usar Brevo neste projeto** — o Brevo é pago e é exclusivo do `nbtechgest`
   (`encomendas@nbtech.pt`).
   - O username é `contato@nbtech.pt` (sem “c”) — confirmado via API `/api/v1/me`.
+  - Os 3 tokens de acesso do site estão no `.env` da N100 e os envios de contacto, orçamento e PDF foram testados com sucesso.
+  - O email do utilizador admin é `nuno.batista@nbtech.pt` (alterado em 2026-12-27).
+  - O endpoint público redireciona `www.nbtech.pt` → `nbtech.pt` via `RedirectWwwToCanonical`.
+  - Existe teste de restauro de backups (`deploy/restore-test.sh`), agendado semanalmente na N100.
   - Token de acesso da caixa `contato@nbtech.pt` já está configurado na N100 e o envio foi testado com sucesso (formulário de contacto + queue worker).
   - Faltam os tokens das caixas `orcamento@nbtech.pt` e `geral@nbtech.pt`; enquanto não existirem, os mailers `orcamento` e `geral` fazem fallback para o `contato@` (envio funciona sem erro de autenticação).
   - O Polpo Mail não aceita a password da conta em SMTP (usa token `pm_...` com scope `send`, criado em Settings › Access tokens) e bloqueia a rede 10 minutos após uma tentativa falhada., incluindo novos testes de orçamentos, media, SEO,
