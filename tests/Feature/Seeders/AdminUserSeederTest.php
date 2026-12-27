@@ -17,6 +17,11 @@ class AdminUserSeederTest extends TestCase
     public function test_admin_user_seeder_preserves_existing_password_by_default(): void
     {
         Role::findOrCreate('admin');
+        config([
+            'admin.email' => 'nuno.batista@nbtech.pt',
+            'admin.password' => null,
+            'admin.force_reset_password' => false,
+        ]);
 
         $user = User::query()->create([
             'name' => 'Admin NBTech',
