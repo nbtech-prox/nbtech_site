@@ -20,7 +20,7 @@ class AdminUserSeederTest extends TestCase
 
         $user = User::query()->create([
             'name' => 'Admin NBTech',
-            'email' => 'admin@nbtech.pt',
+            'email' => 'nuno.batista@nbtech.pt',
             'password' => Hash::make('old-password'),
         ]);
 
@@ -36,7 +36,7 @@ class AdminUserSeederTest extends TestCase
     {
         Role::findOrCreate('admin');
         config([
-            'admin.email' => 'admin@nbtech.pt',
+            'admin.email' => 'nuno.batista@nbtech.pt',
             'admin.name' => 'Admin NBTech',
             'admin.password' => 'UmaPasswordForte!2026',
             'admin.force_reset_password' => false,
@@ -44,7 +44,7 @@ class AdminUserSeederTest extends TestCase
 
         app(AdminUserSeeder::class)->run();
 
-        $user = User::query()->where('email', 'admin@nbtech.pt')->firstOrFail();
+        $user = User::query()->where('email', 'nuno.batista@nbtech.pt')->firstOrFail();
 
         $this->assertTrue(Hash::check('UmaPasswordForte!2026', $user->password));
         $this->assertTrue($user->hasRole('admin'));
@@ -54,7 +54,7 @@ class AdminUserSeederTest extends TestCase
     {
         Role::findOrCreate('admin');
         config([
-            'admin.email' => 'admin@nbtech.pt',
+            'admin.email' => 'nuno.batista@nbtech.pt',
             'admin.password' => null,
             'admin.force_reset_password' => false,
         ]);
@@ -69,7 +69,7 @@ class AdminUserSeederTest extends TestCase
     {
         $this->app->detectEnvironment(fn () => 'production');
         config([
-            'admin.email' => 'admin@nbtech.pt',
+            'admin.email' => 'nuno.batista@nbtech.pt',
             'admin.password' => null,
             'admin.force_reset_password' => false,
         ]);

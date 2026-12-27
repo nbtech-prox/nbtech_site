@@ -26,11 +26,11 @@ class AdminPasswordResetTest extends TestCase
         Notification::fake();
 
         $user = User::factory()->create([
-            'email' => 'admin@nbtech.pt',
+            'email' => 'nuno.batista@nbtech.pt',
             'password' => Hash::make('old-password'),
         ]);
 
-        $this->post(route('password.email'), ['email' => 'admin@nbtech.pt'])
+        $this->post(route('password.email'), ['email' => 'nuno.batista@nbtech.pt'])
             ->assertSessionHas('status');
 
         $token = null;
@@ -43,13 +43,13 @@ class AdminPasswordResetTest extends TestCase
 
         $this->assertNotNull($token);
 
-        $this->get(route('password.reset', ['token' => $token, 'email' => 'admin@nbtech.pt']))
+        $this->get(route('password.reset', ['token' => $token, 'email' => 'nuno.batista@nbtech.pt']))
             ->assertOk()
             ->assertSee('Definir password');
 
         $this->post(route('password.update'), [
             'token' => $token,
-            'email' => 'admin@nbtech.pt',
+            'email' => 'nuno.batista@nbtech.pt',
             'password' => 'NovaPasswordForte!2026',
             'password_confirmation' => 'NovaPasswordForte!2026',
         ])->assertRedirect(route('login'));

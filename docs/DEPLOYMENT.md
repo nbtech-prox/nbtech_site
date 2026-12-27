@@ -47,7 +47,7 @@ Notas do runtime:
 | `MAIL_FROM_NAME` | `NBTech` | From name |
 | `CONTACT_RECIPIENT_EMAIL` | `contato@nbtech.pt` | Notificações contacto |
 | `BUDGET_RECIPIENT_EMAIL` | `orcamento@nbtech.pt` | Notificações orçamento |
-| `ADMIN_EMAIL` | `admin@nbtech.pt` | Email admin |
+| `ADMIN_EMAIL` | `nuno.batista@nbtech.pt` | Email admin |
 | `ADMIN_PASSWORD` | — | Password admin (obrigatória para `db:seed`; não existe fallback) |
 | `SESSION_SECURE_COOKIE` | `true` | Cookies apenas em HTTPS |
 | `TRUSTED_PROXIES` | `*` (ou IPs do proxy) | Proxies confiáveis (Dokploy/Traefik/Cloudflare) |

@@ -15,7 +15,7 @@ class AdminUserSeeder extends Seeder
         Role::findOrCreate('admin');
 
         $admin = User::query()->firstOrNew([
-            'email' => config('admin.email', 'admin@nbtech.pt'),
+            'email' => config('admin.email', 'nuno.batista@nbtech.pt'),
         ]);
 
         $admin->name = config('admin.name', 'Admin NBTech');
