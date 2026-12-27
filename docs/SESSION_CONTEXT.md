@@ -14,7 +14,7 @@
 - Módulo de orçamentos/faturação (`draft`/`emitted`/`paid`/`cancelled`, numeração transacional em `document_sequences`, soft deletes, transições explícitas) e testemunhos com moderação (`pending`/`approved`).
 - Auditoria completa concluída em 2026-12-26 (ver `docs/AUDIT-2026-12-26.md`).
 - Deploy preparado para mini PC N100 + Cloudflare Tunnel (`docs/DEPLOY-MINI-PC-CLOUDFLARE.md`, `docker-compose.yml` na raiz).
-- Serviço instalado na N100 em 2026-12-26: `/home/nbtech/nbtech`, projeto Docker `nbtech`, porta host `8082`, PostgreSQL 18 próprio, auto-deploy `/home/nbtech/nbtech-deploy.sh` (cron `*/2`) e backups em `/home/nbtech/nbtech-backups`. Falta apenas adicionar a rota `nbtech.pt` (e `www.nbtech.pt`) no túnel `salonos-n100` → `http://192.168.1.100:8082` no Cloudflare.
+- Serviço instalado na N100 em 2026-12-26: `/home/nbtech/nbtech`, projeto Docker `nbtech`, porta host `8082`, PostgreSQL 18 próprio, auto-deploy `/home/nbtech/nbtech-deploy.sh` (cron `*/2`) e backups no disco externo em `/mnt/salonos-backups/nbtech` (BD + imagens, cron 03:35; teste de restauro semanal domingo 04:45). Cloudflare: `nbtech.pt` e `www.nbtech.pt` já publicados via túnel `salonos-n100` → `http://192.168.1.100:8082`; `www` redireciona para `nbtech.pt`.
 
 ## Itens concluídos em 2026-12-26
 - Stack atualizada em 2026-12-26: Laravel 13.49, PHP 8.5 (imagem Docker), Node 24, Vite 8, Tailwind 4.3, Alpine 3.17, PostgreSQL 18, PHPUnit 13.

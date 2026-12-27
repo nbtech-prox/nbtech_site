@@ -144,7 +144,7 @@ Não alterar essas rotas.
    - Type `CNAME`, Name `nbtech.pt` (apex; a Cloudflare faz flattening), Target
      `<tunnel-id>.cfargotunnel.com`, Proxy **Proxied** (nuvem laranja).
    - O Cloudflare normalmente cria automaticamente o CNAME ao criar a rota.
-4. Opcional: repetir para `www.nbtech.pt` e criar Redirect Rule `www.nbtech.pt` → `https://nbtech.pt`.
+4. Opcional: repetir para `www.nbtech.pt` (a aplicação já redireciona `www` → apex com 301).
 5. Recomendado: SSL/TLS em **Full (strict)** e **Always Use HTTPS**.
 
 Verificação pública:
@@ -187,10 +187,13 @@ tail -20 /home/nbtech/nbtech/deploy.log
 ## Backups
 
 Script em `/home/nbtech/nbtech/deploy/backup.sh`, com destino
-`/home/nbtech/nbtech-backups` (fora de `/mnt/salonos-backups`, que pertence ao
-utilizador `root` e é usado pelos backups do salonos/nbtechgest).
+`/mnt/salonos-backups/nbtech` — pasta própria no disco externo de 1.8T XFS
+(`/dev/sda1`, montado em `/mnt/salonos-backups`), separada dos backups do
+`salonos` e `nbtechgest`.
 
-- Dumps `pg_dump --format=custom` com retenção de 30 dias.
+- Dumps `pg_dump --format=custom` (`nbtech_*.dump`) com retenção de 30 dias.
+- Backup das imagens/uploads do volume `nbtech_app-public-storage` (`nbtech_media_*.tar.gz`)
+  com retenção de 30 dias.
 - Cópia offsite opcional: definir `R2_BACKUP_REMOTE` no `.env` (ex.: `r2:nbtech-backup`)
   e ter as credenciais rclone com acesso a esse bucket. Como as credenciais atuais do
   rclone são limitadas ao bucket `nbtechgest-backup`, a cópia offsite só corre quando
@@ -203,7 +206,8 @@ utilizador `root` e é usado pelos backups do salonos/nbtechgest).
 
 - Teste de restauro automático: `deploy/restore-test.sh` restaura o dump mais recente numa
   BD temporária, valida `SELECT 1 FROM users LIMIT 1` e apaga-a. Resultado em
-  `~/.monitor-state/nbtech-restore-result` e log em `~/nbtech-backups/restore-test.log`.
+  `~/.monitor-state/nbtech-restore-result` e log em `/mnt/salonos-backups/nbtech/restore-test.log`.
+  Valida também o último arquivo de media.
   Agendar (domingo às 04:45):
 
 ```cron
@@ -215,7 +219,7 @@ utilizador `root` e é usado pelos backups do salonos/nbtechgest).
 ```bash
 cd /home/nbtech/nbtech
 docker compose exec -T db createdb -U nbtech nbtech_restore_test
-docker compose exec -T db pg_restore -U nbtech -d nbtech_restore_test < ~/nbtech-backups/nbtech-XXXX.dump
+docker compose exec -T db pg_restore -U nbtech -d nbtech_restore_test < /mnt/salonos-backups/nbtech/nbtech-XXXX.dump
 docker compose exec -T db dropdb -U nbtech nbtech_restore_test
 ```
 
